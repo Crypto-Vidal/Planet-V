@@ -4,6 +4,10 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: process.cwd(),
   },
+  // /scroll is a static, self-contained page (public/scroll/index.html) — serve it at the clean URL
+  async rewrites() {
+    return [{ source: "/scroll", destination: "/scroll/index.html" }];
+  },
 };
 
 export default nextConfig;

@@ -43,6 +43,7 @@ Planet-V/
 │   ├── drop24-previews/*.webp     # Portfolio site preview screenshots (WebP)
 │   ├── work/*.webp                # Newer portfolio previews (All Good Egress, Nok Nok, Cosmic OS)
 │   ├── og-drop-24.svg             # OG image for the Drop-24 page
+│   ├── scroll/                    # /scroll — standalone scroll-film page (static HTML + WebP frame strips, Higgsfield-generated film). Served via a rewrite in next.config.ts
 │   ├── robots.txt                 # AEO-friendly crawl rules
 │   └── sitemap.xml                # Static sitemap (4 public URLs)
 ├── src/
