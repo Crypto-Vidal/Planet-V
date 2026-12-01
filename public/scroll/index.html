@@ -48,10 +48,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:
 .logo:hover img{transform:translateY(-3px) rotate(-8deg) scale(1.12);filter:drop-shadow(0 0 14px rgba(58,215,244,.7))}
 .logo .rw{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--y);opacity:0;transform:translateX(-6px);transition:.35s}
 .logo:hover .rw{opacity:1;transform:none}
-body.rewinding .logo img{animation:spin .9s linear infinite}
 @keyframes spin{to{transform:rotate(-360deg)}}
-#rwToast{position:fixed;left:50%;top:50%;z-index:70;transform:translate(-50%,-50%);font-family:var(--display);font-size:clamp(40px,7vw,96px);color:var(--y);letter-spacing:.04em;opacity:0;pointer-events:none;transition:opacity .3s;text-shadow:0 0 40px rgba(0,0,0,.8)}
-body.rewinding #rwToast{opacity:.9}
 /* ── The mark: logo reveal scrubbed by scroll ── */
 #mark{position:relative;height:280vh}
 #mark .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--k)}
@@ -68,10 +65,6 @@ body.rewinding #rwToast{opacity:.9}
 .btn:hover .arr{transform:translateX(4px)}
 #progress{position:fixed;top:0;left:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--y);z-index:60}
 
-/* ───────────────────────── Film (sticky canvas scrub) ───────────────────────── */
-#film{position:relative;height:1100vh}
-#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--k)}
-#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 /* readability veils + film grain */
 .veil{position:absolute;inset:0;pointer-events:none;background:
   radial-gradient(120% 80% at 50% 50%,transparent 40%,rgba(8,8,7,.75) 100%),
@@ -82,57 +75,35 @@ body.rewinding #rwToast{opacity:.9}
 @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
 .scanline{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
 
-/* HUD */
-.hud{position:absolute;z-index:5;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);pointer-events:none}
-.hud.tl{top:calc(84px + env(safe-area-inset-top));left:var(--pad)}
-.hud.br{bottom:calc(26px + env(safe-area-inset-bottom));right:var(--pad);text-align:right}
-.rec{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--y);margin-right:8px;animation:blink 1.2s infinite}
-@keyframes blink{50%{opacity:.15}}
-#clock{font-family:var(--display);font-size:34px;letter-spacing:.04em;color:var(--w);display:block;margin-top:6px}
-#clockLbl{display:block;margin-top:2px}
-.rail{position:absolute;z-index:5;right:var(--pad);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:18px;pointer-events:none}
-.rail span{display:flex;align-items:center;justify-content:flex-end;gap:10px;font-size:10px;letter-spacing:.2em;color:rgba(244,241,230,.35);transition:color .3s}
-.rail span::after{content:"";width:18px;height:1px;background:currentColor;transition:width .3s}
-.rail span.on{color:var(--y)}
-.rail span.on::after{width:42px}
-
-/* Story text blocks (opacity/transform set from JS — no CSS transitions) */
-.tb{position:absolute;z-index:6;opacity:0;will-change:transform,opacity;max-width:min(720px,88vw);pointer-events:none}
-.tb.left{left:var(--pad);bottom:16vh}
-.tb.right{right:var(--pad);bottom:16vh;text-align:right}
-.tb.center{left:50%;top:50%;transform:translate(-50%,-50%);text-align:center}
-.tb.bottom{left:50%;bottom:7vh;transform:translateX(-50%);text-align:center;width:max-content;max-width:94vw}
-.tb.bottom h2{font-size:clamp(40px,5.4vw,92px)}
-.tb.hero{left:var(--pad);bottom:13vh;max-width:min(980px,90vw)}
-.tb h1,.tb h2{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:.88;letter-spacing:.005em;text-shadow:0 2px 40px rgba(0,0,0,.6)}
-.tb h1{font-size:clamp(52px,7.2vw,124px)}
-.tb h2{font-size:clamp(52px,8vw,124px)}
-.tb .huge{font-size:clamp(56px,10.5vw,190px)}
-.tb.center{max-width:94vw;width:max-content}
-.tb p{margin-top:18px;font-size:clamp(13px,1.15vw,16px);line-height:1.65;color:var(--dim);max-width:52ch}
-.tb.right p{margin-left:auto}
-.tb .kicker{display:block;margin-bottom:14px}
-.tb.live{pointer-events:auto}
-.cue{margin-top:28px;display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
-.cue i{width:1px;height:42px;background:linear-gradient(var(--y),transparent);animation:cue 1.6s ease-in-out infinite;transform-origin:top}
 @keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.chips span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(58,215,244,.45);color:var(--y);padding:8px 12px;background:rgba(8,8,7,.5);backdrop-filter:blur(4px)}
 .ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:30px}
 
-/* Chat simulation — scrubbed by scroll */
-#chat{position:absolute;z-index:6;left:var(--pad);top:50%;transform:translateY(-50%);width:min(360px,84vw);display:flex;flex-direction:column;gap:10px;opacity:0;will-change:opacity,transform;pointer-events:none}
-.msg{font-size:13px;line-height:1.5;padding:12px 14px;max-width:88%;opacity:0;transform:translateY(14px) scale(.98);will-change:opacity,transform;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.msg small{display:block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:4px;opacity:.7}
-.msg.gone{display:none}
-.msg.sys{align-self:center;max-width:100%;text-align:center;border:1px dashed rgba(58,215,244,.6);color:var(--y);background:rgba(8,8,7,.6);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
-.msg.ai{align-self:flex-start;background:var(--y);color:var(--k)}
-.msg.them{align-self:flex-end;background:rgba(244,241,230,.12);border:1px solid rgba(244,241,230,.2)}
-.msg.win{align-self:stretch;max-width:100%;background:var(--k);border:1px solid var(--y);color:var(--w);display:flex;justify-content:space-between;align-items:center;gap:12px}
-.msg.win b{font-family:var(--display);font-weight:400;font-size:26px;color:var(--y);letter-spacing:.03em}
+
+
+/* ───────────────────────── Intro film ───────────────────────── */
+html.locked,html.locked body{overflow:hidden;height:100%}
+#intro{position:relative;height:100vh;height:100svh;overflow:hidden;background:var(--k)}
+/* the video element is sized like object-fit:cover (16:9, overflowing the screen) so it can scale down to full width on phones */
+#intro video{position:absolute;left:50%;top:50%;width:max(100vw,177.78vh);height:max(100vh,56.25vw);object-fit:fill;
+  transform:translate(-50%,-50%);transform-origin:50% 50%;transition:transform 1.4s cubic-bezier(.16,1,.3,1)}
+#intro.fit video{transform:translate(-50%,-50%) translateY(var(--lift,0)) scale(var(--fit,1));
+  -webkit-mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent)}
+#intro .veil{background:radial-gradient(120% 80% at 50% 50%,transparent 45%,rgba(8,8,7,.7) 100%)}
+.lab-line{position:absolute;z-index:6;left:50%;top:50%;transform:translate(-50%,-46%);margin:0;text-align:center;width:max-content;max-width:94vw;
+  font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:.88;font-size:clamp(56px,10.5vw,190px);
+  text-shadow:0 2px 40px rgba(0,0,0,.6);opacity:0;transition:opacity .7s ease,transform 1.2s cubic-bezier(.16,1,.3,1);pointer-events:none}
+.lab-line.on{opacity:1;transform:translate(-50%,-50%)}
+.skip{position:absolute;z-index:8;right:var(--pad);bottom:calc(26px + env(safe-area-inset-bottom));background:rgba(8,8,7,.35);border:1px solid rgba(244,241,230,.25);color:rgba(244,241,230,.7);
+  font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;padding:10px 14px;cursor:pointer;transition:opacity .4s,border-color .3s}
+.skip:hover{border-color:var(--y);color:var(--y)}
+#intro.ended .skip{opacity:0;pointer-events:none}
+.cue-down{position:absolute;z-index:8;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translateX(-50%);width:28px;height:56px;opacity:0;transition:opacity .8s .4s;pointer-events:none}
+.cue-down i{position:absolute;left:50%;top:0;width:1px;height:100%;background:linear-gradient(var(--y),transparent);animation:cue 1.6s ease-in-out infinite;transform-origin:top}
+#intro.ended .cue-down{opacity:1;pointer-events:auto}
+@media (max-width:768px){.lab-line{font-size:clamp(50px,15vw,84px)}}
 
 /* ───────────────────────── Marquee ───────────────────────── */
-.marquee{position:relative;z-index:2;background:linear-gradient(90deg,var(--y),var(--v));color:var(--k);overflow:hidden;white-space:nowrap;padding:18px 0;transform:rotate(-2deg) scale(1.04);margin:-30px 0 0}
+.marquee{position:relative;z-index:2;background:linear-gradient(90deg,var(--y),var(--v));color:var(--k);overflow:hidden;white-space:nowrap;padding:18px 0;transform:rotate(-2deg) scale(1.04);margin:34px 0 0}
 .marquee .track{display:inline-block;font-family:var(--display);font-size:clamp(36px,5vw,64px);line-height:1;will-change:transform}
 .marquee .track span{padding:0 .5em}
 
@@ -218,27 +189,12 @@ footer a:hover{color:var(--y)}
   .logo img{width:32px;height:32px}
   .logo .rw{display:none}
   nav .btn{padding:10px 12px;font-size:10px}
-  .hud.tl{top:calc(70px + env(safe-area-inset-top));left:20px}
-  #clock{font-size:26px}
-  .rail{display:none}
-  .tb.left,.tb.right{left:20px;right:20px;bottom:12vh;text-align:left}
-  .tb.right p{margin-left:0}
-  .tb.bottom{left:50%;bottom:7vh;transform:translateX(-50%);text-align:center;width:max-content;max-width:94vw}
-.tb.bottom h2{font-size:clamp(40px,5.4vw,92px)}
-.tb.hero{left:20px;right:20px;bottom:11vh}
-  #chat{left:20px;right:20px;width:auto;top:calc(150px + env(safe-area-inset-top));transform:none;gap:7px}
-  .tb.right{bottom:5vh}
-  .tb .huge{font-size:clamp(50px,15vw,84px)}
-  .tb.center{width:auto;left:20px;right:20px;max-width:none}
-  .tb.bottom{left:20px;right:20px;width:auto;bottom:9vh}
-  .tb.bottom h2{font-size:clamp(40px,12vw,64px)}
   #ladder .pin{padding-top:84px;justify-content:flex-start}
   #ladder .head{margin-bottom:2vh}
   .card{padding:20px}
   .card p{display:none}
   .card ul{margin:12px 0;font-size:12px}
   .card .tag{top:20px;right:20px}
-  .msg{font-size:12px;padding:10px 12px}
   .work{grid-template-columns:1fr}
   .wk,.wk:nth-child(1){grid-column:auto;grid-row:auto;aspect-ratio:4/3}
   .wk .img{filter:none}
@@ -246,8 +202,6 @@ footer a:hover{color:var(--y)}
   .card{min-height:auto}
   #rule .ring{right:-40vw;width:120vw}
 }
-/* Chat sits above the story text on short phones: hide the paragraph to make room */
-@media (max-width:768px) and (max-height:760px){ .tb.right p{display:none} }
 
 /* ───────────────────────── Reduced motion ───────────────────────── */
 @media (prefers-reduced-motion:reduce){
@@ -267,77 +221,23 @@ footer a:hover{color:var(--y)}
 </div>
 
 <div id="progress"></div>
-<div id="rwToast" aria-hidden="true">◀◀ Rewind</div>
 
 <nav>
-  <a class="logo" id="home" href="#top" aria-label="Dynasty Labz — rewind to top"><img data-src="assets/logo/mark.png" alt="" /><span>DYNASTY<b>//</b>LABZ</span><span class="rw">◀◀ Rewind</span></a>
+  <a class="logo" id="home" href="#top" aria-label="Dynasty Labz — replay the intro"><img data-src="assets/logo/mark.png" alt="" /><span>DYNASTY<b>//</b>LABZ</span><span class="rw">↺ Replay</span></a>
   <a class="btn" href="https://planet-v.vercel.app/start?offer=audit" target="_blank" rel="noopener noreferrer">Free leak audit <span class="arr">→</span></a>
 </nav>
 
 <main id="top">
 
-<!-- ══════════════════ FILM — scroll scrubs a Higgsfield-generated film drawn to canvas ══════════════════ -->
-<section id="film" aria-label="Brand film">
-  <div id="stage">
-    <canvas id="cv" aria-hidden="true"></canvas>
-    <div class="veil"></div>
-    <div class="scanline"></div>
-    <div class="grain"></div>
-
-    <!-- HUD: clock runs 9:47 PM → 5:47 AM across the film (night → dawn, like the footage) -->
-    <div class="hud tl"><span class="rec"></span><span id="hudCh">01 / THE DOOR</span><span id="clock">21:47</span><span id="clockLbl">Tuesday · Minneapolis</span></div>
-    <div class="hud br" id="hudFrame">FRAME 0001</div>
-    <div class="rail" aria-hidden="true">
-      <span data-ch="0">01 The Door</span><span data-ch="1">02 The Lab</span><span data-ch="2">03 The Engine</span><span data-ch="3">04 The Dynasty</span>
-    </div>
-
-    <!-- Story blocks: data-in / data-out are fractions of the film's scroll (0 → 1) -->
-    <div class="tb hero" data-in="-1" data-out="0.085">
-      <span class="kicker">Dynasty Labz — Minneapolis lead systems</span>
-      <h1>Every missed call is a job <span class="y">you gave away.</span></h1>
-      <div class="cue"><i></i>Scroll — step inside the lab</div>
-    </div>
-
-    <div class="tb left" data-in="0.10" data-out="0.235">
-      <span class="kicker">01 — The door</span>
-      <h2>9:47 PM.<br/>You're on a roof.<br/><span class="y">We're in here.</span></h2>
-      <p>Behind this door are the systems that answer, follow up and book your jobs — while you're out doing them.</p>
-    </div>
-
-    <div class="tb center" data-in="0.25" data-out="0.335">
-      <h2 class="huge">The lab<br/><span class="y">never closes.</span></h2>
-    </div>
-
-    <div class="tb right" data-in="0.36" data-out="0.56">
-      <span class="kicker">03 — The engine</span>
-      <h2>We answer<br/>in under <span class="y">60 seconds.</span></h2>
-      <p>AI texts back instantly, qualifies the job, and books the estimate on your calendar — 24/7, while you're on the roof.</p>
-    </div>
-
-    <!-- Chat: each bubble appears at its data-at film fraction -->
-    <div id="chat" data-in="0.37" data-out="0.56" aria-hidden="true">
-      <div class="msg sys" data-at="0.38">● Missed call · (612) •••-4410 · 9:47 PM</div>
-      <div class="msg ai" data-at="0.405"><small>Dynasty AI · 0:14</small>Hey, it's Mike's Roofing — sorry we missed you! What's going on with the roof?</div>
-      <div class="msg them" data-at="0.435"><small>Lead</small>Storm took shingles off the back. Can someone look this week?</div>
-      <div class="msg ai" data-at="0.465"><small>Dynasty AI · 0:41</small>Absolutely. I have Thu 8:00 AM or Fri 3:30 PM for a free estimate. Which works?</div>
-      <div class="msg them" data-at="0.49"><small>Lead</small>Thursday 8.</div>
-      <div class="msg win" data-at="0.515"><span>Estimate booked · Thu 8:00 AM<br/><small style="opacity:.6">Owner notified · CRM updated</small></span><b>0:58</b></div>
-    </div>
-
-    <div class="tb right" data-in="0.60" data-out="0.79">
-      <span class="kicker">03 — Every channel</span>
-      <h2>Every lead captured.<br/>Every job booked.<br/><span class="y">Every review asked for.</span></h2>
-      <div class="chips"><span>Calls</span><span>Forms</span><span>Quote requests</span><span>Follow-up</span><span>Booking</span><span>5-star reviews</span></div>
-    </div>
-
-    <div class="tb bottom" data-in="0.86" data-out="1.2">
-      <h2>Stop leaking. <span class="y">Build a dynasty.</span></h2>
-      <div class="ctas">
-        <a class="btn solid" href="https://planet-v.vercel.app/start?offer=audit" target="_blank" rel="noopener noreferrer">Get the free leak audit <span class="arr">→</span></a>
-        <a class="btn" href="#ladder">See the systems</a>
-      </div>
-    </div>
-  </div>
+<!-- ══════════════════ INTRO — the lab film plays on arrival, ends on the monitor logo, then eases into the site ══════════════════ -->
+<section id="intro" aria-label="Dynasty Labz intro film">
+  <video id="introVid" muted playsinline preload="auto" aria-hidden="true"></video>
+  <div class="veil"></div>
+  <div class="scanline"></div>
+  <div class="grain"></div>
+  <h2 id="labLine" class="lab-line" aria-hidden="true">The lab<br/><span class="y">never closes.</span></h2>
+  <button id="skip" class="skip" type="button" aria-label="Skip intro">Skip ›</button>
+  <a id="cue" class="cue-down" href="#rule" aria-label="Scroll to the site"><i></i></a>
 </section>
 
 <!-- ══════════════════ Marquee band (speed reacts to scroll velocity) ══════════════════ -->
@@ -468,7 +368,7 @@ document.querySelectorAll('.split').forEach(el => {
    ═════════════════════════════════════════════════════════════════════ */
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const easeOut = t => 1 - Math.pow(1 - t, 3);
-const FRAME_COUNT = 289, PER_STRIP = 8;
+const PER_STRIP = 8;
 const isMobile = Math.min(screen.width, screen.height) <= 768 && matchMedia('(max-width: 768px)').matches;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -502,67 +402,83 @@ function makeSeq(dir, count, per, stripOrder) {
   return seq;
 }
 
-/* Film: strip 1, then every 4th strip, every 2nd, then the rest */
-const film$ = makeSeq(isMobile ? 'assets/frames/m/' : 'assets/frames/d/', FRAME_COUNT, PER_STRIP, [4, 2, 1]);
-const cv = document.getElementById('cv');
-const ctx = cv.getContext('2d', { alpha: false });
-let cw = 0, ch = 0, lastDrawn = -1;
-function sizeCanvas() {
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  cw = cv.width = Math.round(innerWidth * dpr);
-  ch = cv.height = Math.round(innerHeight * dpr);
-  lastDrawn = -1;
-}
-/* Draw the nearest decoded frame, cover-fit and centred (subjects are centred in every shot) */
-const PULLBACK_FROM = 0.84, PULLBACK_TO = 0.93;   // portrait screens: ease from cover-crop to full-width (and lift to the upper third) so the end-frame logo fits above the CTA
-function drawFrame(idx) {
-  const f = film$.get(idx);
-  if (!f || f.id === lastDrawn) return;
-  const cover = Math.max(cw / f.fw, ch / f.fh);
-  const pull = cw < ch ? easeOut(clamp((idx / (FRAME_COUNT - 1) - PULLBACK_FROM) / (PULLBACK_TO - PULLBACK_FROM))) : 0;
-  const s = cover + (cw / f.fw - cover) * pull, w = f.fw * s, h = f.fh * s, dx = (cw - w) / 2;
-  const dy = (ch * (0.5 - 0.14 * pull)) - h / 2;
-  if (pull > 0) { ctx.fillStyle = '#080807'; ctx.fillRect(0, 0, cw, ch); }
-  ctx.drawImage(f.img, 0, f.sy, f.fw, f.fh, dx, dy, w, h);
-  if (pull > 0 && dy > 0) {   // feather the letterbox edges into the page
-    const fe = h * 0.25 * pull;
-    const g1 = ctx.createLinearGradient(0, dy, 0, dy + fe); g1.addColorStop(0, '#080807'); g1.addColorStop(1, 'rgba(8,8,7,0)');
-    const g2 = ctx.createLinearGradient(0, dy + h, 0, dy + h - fe); g2.addColorStop(0, '#080807'); g2.addColorStop(1, 'rgba(8,8,7,0)');
-    ctx.fillStyle = g1; ctx.fillRect(0, dy, cw, fe); ctx.fillStyle = g2; ctx.fillRect(0, dy + h - fe, cw, fe);
-  }
-  lastDrawn = f.id;
-}
-const firstPass = Math.ceil(Math.ceil(FRAME_COUNT / PER_STRIP) / 4);
+/* ═════════════════════════════════════════════════════════════════════
+   INTRO — the lab film auto-plays on arrival (muted + playsinline, so
+   iOS allows it). It ends on the monitor logo, holds, then eases the
+   page down into the site. Skip, scroll-wheel/touch, or reduced-motion
+   end it early. The nav logo replays it.
+   ═════════════════════════════════════════════════════════════════════ */
 const loaderEl = document.getElementById('loader'), loadBar = document.getElementById('loadBar'), loadPct = document.getElementById('loadPct');
-film$.onStrip = () => {
-  lastDrawn = -1;
-  const pct = Math.min(100, Math.round(film$.readyStrips / firstPass * 100));
-  loadBar.style.width = pct + '%';
-  loadPct.textContent = `LOADING FILM ${pct}%`;
-  if (film$.readyStrips >= firstPass) loaderEl.classList.add('done');
-};
-film$.load(3);
-setTimeout(() => loaderEl.classList.add('done'), 9000); // never trap a slow connection behind the loader
+const intro = document.getElementById('intro'), vid = document.getElementById('introVid');
+const labLine = document.getElementById('labLine'), skipBtn = document.getElementById('skip');
+const LAB_LINE = [6.4, 9.6];         // seconds of film where "The lab never closes." shows
+const PLAY_RATE = 1.1;
+vid.poster = 'assets/intro/first.jpg';
+{ const w = isMobile ? '960' : '1280';   // MP4 (H.264) first for Safari/Chrome; WebM (VP9) fallback for browsers without H.264
+  for (const [ext, type] of [['mp4', 'video/mp4'], ['webm', 'video/webm']]) { const so = document.createElement('source'); so.src = `assets/intro/film-${w}.${ext}`; so.type = type; vid.appendChild(so); }
+  vid.load(); }
+let introState = 'idle';             // idle → playing → ended
+let autoGlide = 0;
+function hideLoader() { loaderEl.classList.add('done'); }
+function fitForPortrait() {          // phones: pull back to full width + lift so the whole logo shows above the fold
+  const portrait = innerWidth < innerHeight;
+  const cover = innerHeight * 16 / 9;
+  intro.style.setProperty('--fit', portrait ? (innerWidth / cover).toFixed(3) : 1);
+  intro.style.setProperty('--lift', portrait ? '-8vh' : '0px');
+}
+function lock(on) { document.documentElement.classList.toggle('locked', on); }
+function endIntro(fromSkip) {
+  if (introState === 'ended') return;
+  introState = 'ended';
+  lock(false); labLine.classList.remove('on');
+  if (fromSkip || vid.ended || vid.currentTime < vid.duration - 0.05) { vid.pause(); try { vid.currentTime = Math.max(0, (vid.duration || 24) - 0.05); } catch (e) {} }
+  fitForPortrait(); intro.classList.add('fit', 'ended');
+  if (!fromSkip && !reduceMotion) autoGlide = setTimeout(() => glideTo(document.querySelector('.marquee').offsetTop - innerHeight * 0.12, 1700), 1400);
+}
+function playIntro() {
+  clearTimeout(autoGlide);
+  intro.classList.remove('fit', 'ended');
+  if (reduceMotion) { hideLoader(); vid.poster = 'assets/intro/end.jpg'; introState = 'playing'; endIntro(true); return; }
+  introState = 'playing'; lock(true);
+  try { vid.currentTime = 0; } catch (e) {}
+  vid.playbackRate = PLAY_RATE;
+  const p = vid.play();
+  if (p && p.catch) p.catch(() => { hideLoader(); vid.poster = 'assets/intro/end.jpg'; endIntro(true); }); // autoplay blocked (e.g. Low Power Mode)
+}
+vid.addEventListener('canplay', hideLoader, { once: true });
+vid.addEventListener('progress', () => {
+  if (!vid.duration || !vid.buffered.length) return;
+  const pct = Math.min(100, Math.round(vid.buffered.end(vid.buffered.length - 1) / Math.min(6, vid.duration) * 100));
+  loadBar.style.width = pct + '%'; loadPct.textContent = `LOADING FILM ${pct}%`;
+});
+vid.addEventListener('timeupdate', () => {
+  const t = vid.currentTime;
+  labLine.classList.toggle('on', introState === 'playing' && t >= LAB_LINE[0] && t <= LAB_LINE[1]);
+  if (introState === 'playing' && vid.duration && t > vid.duration - 1.3) { fitForPortrait(); intro.classList.add('fit'); }
+});
+vid.addEventListener('ended', () => endIntro(false));
+skipBtn.addEventListener('click', () => endIntro(true));
+['wheel', 'touchmove', 'keydown'].forEach(ev => addEventListener(ev, e => {
+  if (introState === 'playing' && (ev !== 'keydown' || ['ArrowDown', 'PageDown', ' ', 'End'].includes(e.key))) endIntro(true);
+}, { passive: true }));
+addEventListener('resize', () => { if (intro.classList.contains('fit')) fitForPortrait(); });
+setTimeout(hideLoader, 7000); // never trap a slow connection behind the loader
+playIntro();
 
 /* ═════════════════════════════════════════════════════════════════════
    SCROLL ENGINE — one rAF loop; scrollY read once per frame.
    ═════════════════════════════════════════════════════════════════════ */
 const $ = s => document.querySelector(s);
-const film = $('#film'), rule = $('#rule'), ladder = $('#ladder'), finalSec = $('#final');
-const blocks = [...document.querySelectorAll('.tb')];
-const chat = $('#chat'), msgs = [...chat.querySelectorAll('.msg')];
-const rail = [...document.querySelectorAll('.rail span')];
-const hudCh = $('#hudCh'), clock = $('#clock'), hudFrame = $('#hudFrame'), progress = $('#progress');
+const rule = $('#rule'), ladder = $('#ladder'), finalSec = $('#final');
+const progress = $('#progress');
 const countEl = $('#count'), ringArc = $('#ringArc'), stamp = $('#stamp');
 const ladderBar = $('#ladderBar'), ladderStep = $('#ladderStep');
 const finalBg = $('#finalBg'), fills = [...document.querySelectorAll('#final .fill')];
 const mq = $('#mq');
-const CHAPTERS = ['01 / THE DOOR', '02 / THE LAB', '03 / THE ENGINE', '04 / THE DYNASTY'];
-const CH_AT = [0, 0.25, 0.36, 0.84];
 
 let vh = innerHeight, docH = 0;
 let narrow = false;
-function measure() { narrow = innerWidth <= 768; vh = innerHeight; docH = document.documentElement.scrollHeight - vh; sizeCanvas(); }
+function measure() { narrow = innerWidth <= 768; vh = innerHeight; docH = document.documentElement.scrollHeight - vh; }
 addEventListener('resize', measure); measure();
 
 /* progress (0..1) of a tall section whose sticky child pins for (height - 100vh) */
@@ -570,56 +486,14 @@ function sectionProgress(el, y) {
   const top = el.offsetTop, span = el.offsetHeight - vh;
   return clamp((y - top) / span);
 }
-/* fade window: 0→1 over first 22%, hold, 1→0 over last 22% */
-function windowAlpha(p, a, b) {
-  if (p < a || p > b) return [0, 0];
-  const t = (p - a) / (b - a), e = 0.22;
-  const op = a < 0 ? (p < b * 0.45 ? 1 : (b - p) / (b * 0.55)) : t < e ? t / e : t > 1 - e ? (1 - t) / e : 1;
-  return [clamp(op), t];
-}
 
-let smoothFrame = 0, lastY = -1, vel = 0, mqX = 0, lastT = performance.now();
+let lastY = -1, vel = 0, mqX = 0, lastT = performance.now();
 function tick(now) {
   const dt = Math.min(64, now - lastT); lastT = now;
   const y = window.scrollY;                       // ← the only scroll read this frame
   vel += ((y - (lastY < 0 ? y : lastY)) - vel) * 0.2; lastY = y;
 
   progress.style.transform = `scaleX(${clamp(y / docH)})`;
-
-  /* ── Film ── */
-  const fp = sectionProgress(film, y);
-  const target = fp * (FRAME_COUNT - 1);
-  smoothFrame += (target - smoothFrame) * (reduceMotion ? 1 : 0.18);   // inertial easing = buttery scrub
-  if (Math.abs(target - smoothFrame) < 0.01) smoothFrame = target;
-  const fi = Math.round(smoothFrame);
-  drawFrame(fi);
-  hudFrame.textContent = `FRAME ${String(fi + 1).padStart(4, '0')} / ${FRAME_COUNT}`;
-
-  // night → dawn clock: 21:47 → 05:47
-  const mins = (21 * 60 + 47 + fp * 480) % 1440;
-  clock.textContent = `${String(Math.floor(mins / 60)).padStart(2, '0')}:${String(Math.floor(mins % 60)).padStart(2, '0')}`;
-  let c = 0; for (let k = 0; k < CH_AT.length; k++) if (fp >= CH_AT[k]) c = k;
-  if (hudCh.textContent !== CHAPTERS[c]) { hudCh.textContent = CHAPTERS[c]; rail.forEach((r, k) => r.classList.toggle('on', k === c)); }
-
-  for (const b of blocks) {
-    const [op, t] = windowAlpha(fp, +b.dataset.in, +b.dataset.out);
-    const rise = (1 - easeOut(clamp(t / 0.22))) * 34;
-    b.style.opacity = op;
-    b.classList.toggle('live', op > 0.5);
-    const base = b.classList.contains('center') ? (narrow ? 'translateY(-50%) ' : 'translate(-50%,-50%) ')
-      : b.classList.contains('bottom') && !narrow ? 'translateX(-50%) ' : '';
-    b.style.transform = `${base}translateY(${b.dataset.in < 0 ? -(1 - op) * 40 : rise}px)`;
-  }
-  const [cop] = windowAlpha(fp, +chat.dataset.in, +chat.dataset.out);
-  chat.style.opacity = cop;
-  // phones keep only the 4 newest bubbles so the thread never runs into the headline
-  let newest = -1; msgs.forEach((m, k) => { if (fp >= m.dataset.at) newest = k; });
-  for (const [k, m] of msgs.entries()) {
-    m.classList.toggle('gone', narrow && k < newest - 3);
-    const t = clamp((fp - m.dataset.at) / 0.018);
-    m.style.opacity = t;
-    m.style.transform = `translateY(${(1 - easeOut(t)) * 14}px) scale(${0.98 + 0.02 * t})`;
-  }
 
   /* ── Marquee: drifts, and scroll velocity kicks it ── */
   mqX -= (0.6 + Math.min(18, Math.abs(vel) * 0.25)) * (dt / 16);
@@ -701,23 +575,27 @@ addEventListener('resize', () => { markDrawn = -1; });
 })();
 
 /* ═════════════════════════════════════════════════════════════════════
-   HOME BUTTON = REWIND — eases the page back to the top, so the film
-   plays itself backwards. Any wheel/touch/key input cancels it.
+   HOME BUTTON = REPLAY — glides back to the top and plays the intro
+   film again. glideTo() is also the intro's ease into the site.
+   Any wheel/touch/key input cancels a glide.
    ═════════════════════════════════════════════════════════════════════ */
-let rewindRAF = 0;
-function stopRewind() { cancelAnimationFrame(rewindRAF); rewindRAF = 0; document.body.classList.remove('rewinding'); }
+let glideRAF = 0;
+function stopGlide() { cancelAnimationFrame(glideRAF); glideRAF = 0; }
+function glideTo(target, dur, done) {
+  stopGlide();
+  const from = scrollY, t0 = performance.now();
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  if (reduceMotion || Math.abs(target - from) < 4) { scrollTo(0, target); done && done(); return; }
+  const step = now => { const t = clamp((now - t0) / dur); scrollTo(0, from + (target - from) * ease(t));
+    if (t < 1) glideRAF = requestAnimationFrame(step); else { glideRAF = 0; done && done(); } };
+  glideRAF = requestAnimationFrame(step);
+}
 $('#home').addEventListener('click', e => {
   e.preventDefault();
-  const from = scrollY; if (from < 4) return;
-  if (reduceMotion) { scrollTo(0, 0); return; }
-  const dur = Math.min(4200, 1200 + from / 6), t0 = performance.now();
-  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  document.body.classList.add('rewinding');
-  const step = now => { const t = clamp((now - t0) / dur); scrollTo(0, from * (1 - ease(t)));
-    if (t < 1) rewindRAF = requestAnimationFrame(step); else stopRewind(); };
-  rewindRAF = requestAnimationFrame(step);
+  clearTimeout(autoGlide);
+  glideTo(0, Math.min(1600, 500 + scrollY / 8), playIntro);
 });
-['wheel', 'touchstart', 'keydown'].forEach(ev => addEventListener(ev, () => rewindRAF && stopRewind(), { passive: true }));
+['wheel', 'touchstart', 'keydown'].forEach(ev => addEventListener(ev, () => { if (glideRAF) stopGlide(); clearTimeout(autoGlide); }, { passive: true }));
 
 /* ── IntersectionObserver reveals for regular content ── */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15, rootMargin: '0px 0px -8% 0px' });
