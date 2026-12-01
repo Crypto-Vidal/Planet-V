@@ -40,4 +40,4 @@ npm run lint
 - No test framework, no database (leads → Google Sheets), no CMS, no CI/CD workflow files.
 - Homepage/offer copy is centralized in `src/lib/content.ts`; service landing pages pass content inline.
 - Portfolio previews in `public/drop24-previews/` are WebP — convert new ones with `cwebp -q 80` before referencing.
-- `/scroll` is a standalone static page in `public/scroll/` (plain HTML/JS + 8-frame WebP strips of a Higgsfield-generated film), served at the clean URL via a rewrite in `next.config.ts`. It mirrors OFFERS/WORK from `src/lib/content.ts` in its own script — update both when prices change.
+- `/scroll` is a standalone static page in `public/scroll/` (plain HTML/JS + 8-frame WebP strips of a Higgsfield-generated film: foggy glass door → AI lab → hooded builder → logo), served at the clean URL via a rewrite in `next.config.ts`. It mirrors OFFERS/WORK from `src/lib/content.ts` in its own script — update both when prices change.

@@ -17,7 +17,7 @@
 <style>
 /* ───────────────────────── Tokens ───────────────────────── */
 :root{
-  --y:#f5e642; --k:#080807; --w:#f4f1e6; --dim:rgba(244,241,230,.62);
+  --y:#3ad7f4;--v:#b356f5; --k:#080807; --w:#f4f1e6; --dim:rgba(244,241,230,.62);
   --display:"Bebas Neue",Impact,"Arial Narrow",sans-serif;
   --mono:"DM Mono",ui-monospace,Menlo,monospace;
   --pad:clamp(20px,6vw,96px);
@@ -36,16 +36,16 @@ a{color:inherit;text-decoration:none}
 #loader.done{opacity:0;visibility:hidden}
 #loader .mark{font-family:var(--display);font-size:clamp(48px,9vw,120px);line-height:.9}
 #loader img{width:84px;height:84px;mix-blend-mode:screen;animation:pulse 1.4s ease-in-out infinite}
-@keyframes pulse{50%{transform:translateY(-6px) scale(1.06);filter:drop-shadow(0 0 18px rgba(245,230,66,.6))}}
-#loader .bar{width:min(320px,60vw);height:2px;background:rgba(245,230,66,.15);overflow:hidden}
+@keyframes pulse{50%{transform:translateY(-6px) scale(1.06);filter:drop-shadow(0 0 18px rgba(58,215,244,.6))}}
+#loader .bar{width:min(320px,60vw);height:2px;background:rgba(58,215,244,.15);overflow:hidden}
 #loader .bar i{display:block;height:100%;width:0;background:var(--y);transition:width .2s linear}
 #loader .pct{font-size:11px;letter-spacing:.3em;color:var(--dim)}
 
 /* ───────────────────────── Nav / chrome ───────────────────────── */
 nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:22px var(--pad);padding-top:max(22px,env(safe-area-inset-top));mix-blend-mode:normal}
 .logo{font-family:var(--display);font-size:26px;letter-spacing:.04em;display:inline-flex;align-items:center;gap:10px;cursor:pointer;background:none;border:0;color:var(--w)}
-.logo img{width:40px;height:40px;mix-blend-mode:screen;transition:transform .5s cubic-bezier(.16,1,.3,1),filter .4s;filter:drop-shadow(0 0 0 rgba(245,230,66,0))}
-.logo:hover img{transform:translateY(-3px) rotate(-8deg) scale(1.12);filter:drop-shadow(0 0 14px rgba(245,230,66,.7))}
+.logo img{width:40px;height:40px;mix-blend-mode:screen;transition:transform .5s cubic-bezier(.16,1,.3,1),filter .4s;filter:drop-shadow(0 0 0 rgba(58,215,244,0))}
+.logo:hover img{transform:translateY(-3px) rotate(-8deg) scale(1.12);filter:drop-shadow(0 0 14px rgba(58,215,244,.7))}
 .logo .rw{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--y);opacity:0;transform:translateX(-6px);transition:.35s}
 .logo:hover .rw{opacity:1;transform:none}
 body.rewinding .logo img{animation:spin .9s linear infinite}
@@ -101,9 +101,11 @@ body.rewinding #rwToast{opacity:.9}
 .tb.left{left:var(--pad);bottom:16vh}
 .tb.right{right:var(--pad);bottom:16vh;text-align:right}
 .tb.center{left:50%;top:50%;transform:translate(-50%,-50%);text-align:center}
+.tb.bottom{left:50%;bottom:7vh;transform:translateX(-50%);text-align:center;width:max-content;max-width:94vw}
+.tb.bottom h2{font-size:clamp(40px,5.4vw,92px)}
 .tb.hero{left:var(--pad);bottom:13vh;max-width:min(980px,90vw)}
 .tb h1,.tb h2{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:.88;letter-spacing:.005em;text-shadow:0 2px 40px rgba(0,0,0,.6)}
-.tb h1{font-size:clamp(64px,10.5vw,168px)}
+.tb h1{font-size:clamp(52px,7.2vw,124px)}
 .tb h2{font-size:clamp(52px,8vw,124px)}
 .tb .huge{font-size:clamp(56px,10.5vw,190px)}
 .tb.center{max-width:94vw;width:max-content}
@@ -115,7 +117,7 @@ body.rewinding #rwToast{opacity:.9}
 .cue i{width:1px;height:42px;background:linear-gradient(var(--y),transparent);animation:cue 1.6s ease-in-out infinite;transform-origin:top}
 @keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.chips span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(245,230,66,.45);color:var(--y);padding:8px 12px;background:rgba(8,8,7,.5);backdrop-filter:blur(4px)}
+.chips span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(58,215,244,.45);color:var(--y);padding:8px 12px;background:rgba(8,8,7,.5);backdrop-filter:blur(4px)}
 .ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:30px}
 
 /* Chat simulation — scrubbed by scroll */
@@ -123,14 +125,14 @@ body.rewinding #rwToast{opacity:.9}
 .msg{font-size:13px;line-height:1.5;padding:12px 14px;max-width:88%;opacity:0;transform:translateY(14px) scale(.98);will-change:opacity,transform;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .msg small{display:block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:4px;opacity:.7}
 .msg.gone{display:none}
-.msg.sys{align-self:center;max-width:100%;text-align:center;border:1px dashed rgba(245,230,66,.6);color:var(--y);background:rgba(8,8,7,.6);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.msg.sys{align-self:center;max-width:100%;text-align:center;border:1px dashed rgba(58,215,244,.6);color:var(--y);background:rgba(8,8,7,.6);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
 .msg.ai{align-self:flex-start;background:var(--y);color:var(--k)}
 .msg.them{align-self:flex-end;background:rgba(244,241,230,.12);border:1px solid rgba(244,241,230,.2)}
 .msg.win{align-self:stretch;max-width:100%;background:var(--k);border:1px solid var(--y);color:var(--w);display:flex;justify-content:space-between;align-items:center;gap:12px}
 .msg.win b{font-family:var(--display);font-weight:400;font-size:26px;color:var(--y);letter-spacing:.03em}
 
 /* ───────────────────────── Marquee ───────────────────────── */
-.marquee{position:relative;z-index:2;background:var(--y);color:var(--k);overflow:hidden;white-space:nowrap;padding:18px 0;transform:rotate(-2deg) scale(1.04);margin:-30px 0 0}
+.marquee{position:relative;z-index:2;background:linear-gradient(90deg,var(--y),var(--v));color:var(--k);overflow:hidden;white-space:nowrap;padding:18px 0;transform:rotate(-2deg) scale(1.04);margin:-30px 0 0}
 .marquee .track{display:inline-block;font-family:var(--display);font-size:clamp(36px,5vw,64px);line-height:1;will-change:transform}
 .marquee .track span{padding:0 .5em}
 
@@ -167,7 +169,7 @@ section.block{position:relative;padding:clamp(96px,14vh,180px) var(--pad)}
 #ladder .strip{display:flex;gap:clamp(16px,2vw,28px);padding:0 var(--pad);will-change:transform}
 .card{flex:0 0 min(420px,82vw);min-height:min(58vh,520px);border:1px solid rgba(244,241,230,.16);background:linear-gradient(180deg,rgba(244,241,230,.04),rgba(244,241,230,0));padding:28px;display:flex;flex-direction:column;position:relative;transition:border-color .3s}
 .card:hover{border-color:var(--y)}
-.card.best{border-color:var(--y);background:linear-gradient(180deg,rgba(245,230,66,.12),rgba(245,230,66,.02))}
+.card.best{border-color:var(--y);background:linear-gradient(180deg,rgba(58,215,244,.12),rgba(58,215,244,.02))}
 .card .n{font-family:var(--display);font-size:22px;color:var(--y)}
 .card .tag{position:absolute;top:28px;right:28px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;background:var(--y);color:var(--k);padding:6px 9px}
 .card h3{font-family:var(--display);font-weight:400;font-size:clamp(38px,3.4vw,52px);line-height:.92;margin:14px 0 6px;text-transform:uppercase}
@@ -221,11 +223,15 @@ footer a:hover{color:var(--y)}
   .rail{display:none}
   .tb.left,.tb.right{left:20px;right:20px;bottom:12vh;text-align:left}
   .tb.right p{margin-left:0}
-  .tb.hero{left:20px;right:20px;bottom:11vh}
+  .tb.bottom{left:50%;bottom:7vh;transform:translateX(-50%);text-align:center;width:max-content;max-width:94vw}
+.tb.bottom h2{font-size:clamp(40px,5.4vw,92px)}
+.tb.hero{left:20px;right:20px;bottom:11vh}
   #chat{left:20px;right:20px;width:auto;top:calc(150px + env(safe-area-inset-top));transform:none;gap:7px}
   .tb.right{bottom:5vh}
   .tb .huge{font-size:clamp(50px,15vw,84px)}
   .tb.center{width:auto;left:20px;right:20px;max-width:none}
+  .tb.bottom{left:20px;right:20px;width:auto;bottom:9vh}
+  .tb.bottom h2{font-size:clamp(40px,12vw,64px)}
   #ladder .pin{padding-top:84px;justify-content:flex-start}
   #ladder .head{margin-bottom:2vh}
   .card{padding:20px}
@@ -279,31 +285,31 @@ footer a:hover{color:var(--y)}
     <div class="grain"></div>
 
     <!-- HUD: clock runs 9:47 PM → 5:47 AM across the film (night → dawn, like the footage) -->
-    <div class="hud tl"><span class="rec"></span><span id="hudCh">01 / THE LEAK</span><span id="clock">21:47</span><span id="clockLbl">Tuesday · Minneapolis</span></div>
+    <div class="hud tl"><span class="rec"></span><span id="hudCh">01 / THE DOOR</span><span id="clock">21:47</span><span id="clockLbl">Tuesday · Minneapolis</span></div>
     <div class="hud br" id="hudFrame">FRAME 0001</div>
     <div class="rail" aria-hidden="true">
-      <span data-ch="0">01 The Leak</span><span data-ch="1">02 The Engine</span><span data-ch="2">03 The Build</span><span data-ch="3">04 The Dynasty</span>
+      <span data-ch="0">01 The Door</span><span data-ch="1">02 The Lab</span><span data-ch="2">03 The Engine</span><span data-ch="3">04 The Dynasty</span>
     </div>
 
     <!-- Story blocks: data-in / data-out are fractions of the film's scroll (0 → 1) -->
     <div class="tb hero" data-in="-1" data-out="0.085">
       <span class="kicker">Dynasty Labz — Minneapolis lead systems</span>
       <h1>Every missed call is a job <span class="y">you gave away.</span></h1>
-      <div class="cue"><i></i>Scroll — watch one get saved</div>
+      <div class="cue"><i></i>Scroll — step inside the lab</div>
     </div>
 
-    <div class="tb left" data-in="0.10" data-out="0.24">
-      <span class="kicker">01 — The leak</span>
-      <h2>9:47 PM.<br/>You're on a roof.<br/><span class="y">The phone rings.</span></h2>
-      <p>You can't pick up. They don't leave a voicemail. They scroll to the next contractor and call him instead.</p>
+    <div class="tb left" data-in="0.10" data-out="0.235">
+      <span class="kicker">01 — The door</span>
+      <h2>9:47 PM.<br/>You're on a roof.<br/><span class="y">We're in here.</span></h2>
+      <p>Behind this door are the systems that answer, follow up and book your jobs — while you're out doing them.</p>
     </div>
 
-    <div class="tb center" data-in="0.255" data-out="0.335">
-      <h2 class="huge">The next guy<br/><span class="y">gets the job.</span></h2>
+    <div class="tb center" data-in="0.25" data-out="0.335">
+      <h2 class="huge">The lab<br/><span class="y">never closes.</span></h2>
     </div>
 
     <div class="tb right" data-in="0.36" data-out="0.56">
-      <span class="kicker">02 — The engine</span>
+      <span class="kicker">03 — The engine</span>
       <h2>We answer<br/>in under <span class="y">60 seconds.</span></h2>
       <p>AI texts back instantly, qualifies the job, and books the estimate on your calendar — 24/7, while you're on the roof.</p>
     </div>
@@ -318,15 +324,14 @@ footer a:hover{color:var(--y)}
       <div class="msg win" data-at="0.515"><span>Estimate booked · Thu 8:00 AM<br/><small style="opacity:.6">Owner notified · CRM updated</small></span><b>0:58</b></div>
     </div>
 
-    <div class="tb left" data-in="0.60" data-out="0.79">
-      <span class="kicker">03 — The build</span>
+    <div class="tb right" data-in="0.60" data-out="0.79">
+      <span class="kicker">03 — Every channel</span>
       <h2>Every lead captured.<br/>Every job booked.<br/><span class="y">Every review asked for.</span></h2>
       <div class="chips"><span>Calls</span><span>Forms</span><span>Quote requests</span><span>Follow-up</span><span>Booking</span><span>5-star reviews</span></div>
     </div>
 
-    <div class="tb center" data-in="0.83" data-out="1.2">
-      <span class="kicker">04 — The dynasty</span>
-      <h2 class="huge">Stop leaking.<br/><span class="y">Build a dynasty.</span></h2>
+    <div class="tb bottom" data-in="0.86" data-out="1.2">
+      <h2>Stop leaking. <span class="y">Build a dynasty.</span></h2>
       <div class="ctas">
         <a class="btn solid" href="https://planet-v.vercel.app/start?offer=audit" target="_blank" rel="noopener noreferrer">Get the free leak audit <span class="arr">→</span></a>
         <a class="btn" href="#ladder">See the systems</a>
@@ -342,8 +347,8 @@ footer a:hover{color:var(--y)}
 <section id="rule" aria-label="The 60-second rule">
   <div class="pin">
     <svg class="ring" viewBox="0 0 100 100" aria-hidden="true">
-      <circle cx="50" cy="50" r="46" fill="none" stroke="#f5e642" stroke-width=".4" opacity=".4"/>
-      <circle id="ringArc" cx="50" cy="50" r="46" fill="none" stroke="#f5e642" stroke-width="1.6" stroke-dasharray="289.03" stroke-dashoffset="0" transform="rotate(-90 50 50)"/>
+      <circle cx="50" cy="50" r="46" fill="none" stroke="#3ad7f4" stroke-width=".4" opacity=".4"/>
+      <circle id="ringArc" cx="50" cy="50" r="46" fill="none" stroke="#3ad7f4" stroke-width="1.6" stroke-dasharray="289.03" stroke-dashoffset="0" transform="rotate(-90 50 50)"/>
     </svg>
     <span class="kicker">The 60-second rule</span>
     <div class="count" id="count">60<small>sec</small></div>
@@ -461,6 +466,8 @@ document.querySelectorAll('.split').forEach(el => {
    only to keyframes and stutters; decoded WebP frames scrub 1:1 with
    the finger on every device.
    ═════════════════════════════════════════════════════════════════════ */
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const easeOut = t => 1 - Math.pow(1 - t, 3);
 const FRAME_COUNT = 289, PER_STRIP = 8;
 const isMobile = Math.min(screen.width, screen.height) <= 768 && matchMedia('(max-width: 768px)').matches;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -507,11 +514,22 @@ function sizeCanvas() {
   lastDrawn = -1;
 }
 /* Draw the nearest decoded frame, cover-fit and centred (subjects are centred in every shot) */
+const PULLBACK_FROM = 0.84, PULLBACK_TO = 0.93;   // portrait screens: ease from cover-crop to full-width (and lift to the upper third) so the end-frame logo fits above the CTA
 function drawFrame(idx) {
   const f = film$.get(idx);
   if (!f || f.id === lastDrawn) return;
-  const s = Math.max(cw / f.fw, ch / f.fh), w = f.fw * s, h = f.fh * s;
-  ctx.drawImage(f.img, 0, f.sy, f.fw, f.fh, (cw - w) / 2, (ch - h) / 2, w, h);
+  const cover = Math.max(cw / f.fw, ch / f.fh);
+  const pull = cw < ch ? easeOut(clamp((idx / (FRAME_COUNT - 1) - PULLBACK_FROM) / (PULLBACK_TO - PULLBACK_FROM))) : 0;
+  const s = cover + (cw / f.fw - cover) * pull, w = f.fw * s, h = f.fh * s, dx = (cw - w) / 2;
+  const dy = (ch * (0.5 - 0.14 * pull)) - h / 2;
+  if (pull > 0) { ctx.fillStyle = '#080807'; ctx.fillRect(0, 0, cw, ch); }
+  ctx.drawImage(f.img, 0, f.sy, f.fw, f.fh, dx, dy, w, h);
+  if (pull > 0 && dy > 0) {   // feather the letterbox edges into the page
+    const fe = h * 0.25 * pull;
+    const g1 = ctx.createLinearGradient(0, dy, 0, dy + fe); g1.addColorStop(0, '#080807'); g1.addColorStop(1, 'rgba(8,8,7,0)');
+    const g2 = ctx.createLinearGradient(0, dy + h, 0, dy + h - fe); g2.addColorStop(0, '#080807'); g2.addColorStop(1, 'rgba(8,8,7,0)');
+    ctx.fillStyle = g1; ctx.fillRect(0, dy, cw, fe); ctx.fillStyle = g2; ctx.fillRect(0, dy + h - fe, cw, fe);
+  }
   lastDrawn = f.id;
 }
 const firstPass = Math.ceil(Math.ceil(FRAME_COUNT / PER_STRIP) / 4);
@@ -530,8 +548,6 @@ setTimeout(() => loaderEl.classList.add('done'), 9000); // never trap a slow con
    SCROLL ENGINE — one rAF loop; scrollY read once per frame.
    ═════════════════════════════════════════════════════════════════════ */
 const $ = s => document.querySelector(s);
-const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-const easeOut = t => 1 - Math.pow(1 - t, 3);
 const film = $('#film'), rule = $('#rule'), ladder = $('#ladder'), finalSec = $('#final');
 const blocks = [...document.querySelectorAll('.tb')];
 const chat = $('#chat'), msgs = [...chat.querySelectorAll('.msg')];
@@ -541,8 +557,8 @@ const countEl = $('#count'), ringArc = $('#ringArc'), stamp = $('#stamp');
 const ladderBar = $('#ladderBar'), ladderStep = $('#ladderStep');
 const finalBg = $('#finalBg'), fills = [...document.querySelectorAll('#final .fill')];
 const mq = $('#mq');
-const CHAPTERS = ['01 / THE LEAK', '02 / THE ENGINE', '03 / THE BUILD', '04 / THE DYNASTY'];
-const CH_AT = [0, 0.34, 0.58, 0.81];
+const CHAPTERS = ['01 / THE DOOR', '02 / THE LAB', '03 / THE ENGINE', '04 / THE DYNASTY'];
+const CH_AT = [0, 0.25, 0.36, 0.84];
 
 let vh = innerHeight, docH = 0;
 let narrow = false;
@@ -590,7 +606,8 @@ function tick(now) {
     const rise = (1 - easeOut(clamp(t / 0.22))) * 34;
     b.style.opacity = op;
     b.classList.toggle('live', op > 0.5);
-    const base = b.classList.contains('center') ? (narrow ? 'translateY(-50%) ' : 'translate(-50%,-50%) ') : '';
+    const base = b.classList.contains('center') ? (narrow ? 'translateY(-50%) ' : 'translate(-50%,-50%) ')
+      : b.classList.contains('bottom') && !narrow ? 'translateX(-50%) ' : '';
     b.style.transform = `${base}translateY(${b.dataset.in < 0 ? -(1 - op) * 40 : rise}px)`;
   }
   const [cop] = windowAlpha(fp, +chat.dataset.in, +chat.dataset.out);
