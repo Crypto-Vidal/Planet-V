@@ -124,8 +124,8 @@ section.block{position:relative;padding:clamp(96px,14vh,180px) var(--pad)}
 .split.in .w>i{transform:none}
 
 /* ───────────────────────── 60-second rule (pinned countdown) ───────────────────────── */
-#rule{position:relative;height:260vh}
-#rule .pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;padding:0 var(--pad);overflow:hidden}
+#rule{position:relative;overflow:hidden}
+#rule .pin{position:relative;min-height:auto;padding-block:clamp(96px,14vh,170px)!important;display:flex;flex-direction:column;justify-content:center;padding:0 var(--pad);overflow:hidden}
 #rule .count{font-family:var(--display);font-size:clamp(180px,42vw,620px);line-height:.8;color:var(--y);letter-spacing:-.01em;font-variant-numeric:tabular-nums;will-change:transform}
 #rule .count small{font-size:.22em;color:var(--w);margin-left:.1em}
 #rule .row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
@@ -134,13 +134,14 @@ section.block{position:relative;padding:clamp(96px,14vh,180px) var(--pad)}
 #rule .ring{position:absolute;right:-12vw;top:50%;width:70vw;max-width:900px;aspect-ratio:1;transform:translateY(-50%);opacity:.18;pointer-events:none}
 #rule .done-stamp{font-family:var(--display);font-size:clamp(28px,3vw,44px);color:var(--k);background:var(--y);display:inline-block;padding:6px 14px;margin-top:18px;transform:scale(0) rotate(-8deg);will-change:transform}
 
-/* ───────────────────────── Offer ladder (pinned horizontal) ───────────────────────── */
-#ladder{position:relative;height:420vh}
-#ladder .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding-top:76px}
+/* ───────────────────────── Offer ladder (grid) ───────────────────────── */
+#ladder{position:relative}
+#ladder .pin{position:relative;padding-block:clamp(80px,12vh,150px);display:flex;flex-direction:column;justify-content:center}
 #ladder .head{padding:0 var(--pad);margin-bottom:4vh;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
 #ladder .head h2{font-family:var(--display);font-weight:400;font-size:clamp(44px,6vw,100px);line-height:.86;text-transform:uppercase}
 #ladder .head .steps{font-size:12px;letter-spacing:.2em;color:var(--dim)}
-#ladder .strip{display:flex;gap:clamp(16px,2vw,28px);padding:0 var(--pad);will-change:transform}
+#ladder .strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:clamp(14px,1.6vw,22px);padding:0 var(--pad)}
+#ladder .card{flex:none;min-height:0}
 .card{flex:0 0 min(420px,82vw);min-height:min(58vh,520px);border:1px solid rgba(244,241,230,.16);background:linear-gradient(180deg,rgba(244,241,230,.04),rgba(244,241,230,0));padding:28px;display:flex;flex-direction:column;position:relative;transition:border-color .3s}
 .card:hover{border-color:var(--y)}
 .card.best{border-color:var(--y);background:linear-gradient(180deg,rgba(58,215,244,.12),rgba(58,215,244,.02))}
@@ -156,8 +157,6 @@ section.block{position:relative;padding:clamp(96px,14vh,180px) var(--pad)}
 .card .g{margin-top:auto;font-size:11.5px;line-height:1.5;border-top:1px dashed rgba(244,241,230,.2);padding-top:14px;color:var(--w)}
 .card .g::before{content:"GUARANTEE — ";color:var(--y);letter-spacing:.12em}
 .card .btn{margin-top:18px;justify-content:center}
-.ladder-bar{margin:5vh var(--pad) 0;height:1px;background:rgba(244,241,230,.15)}
-.ladder-bar i{display:block;height:100%;background:var(--y);transform-origin:0 50%;transform:scaleX(0)}
 
 /* ───────────────────────── Work ───────────────────────── */
 .work{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(14px,1.6vw,22px)}
@@ -192,10 +191,8 @@ footer a:hover{color:var(--y)}
   .logo img{width:32px;height:32px}
   .logo .rw{display:none}
   nav .btn{padding:10px 12px;font-size:10px}
-  #ladder .pin{padding-top:84px;justify-content:flex-start}
   #ladder .head{margin-bottom:2vh}
   .card{padding:20px}
-  .card p{display:none}
   .card ul{margin:12px 0;font-size:12px}
   .card .tag{top:20px;right:20px}
   .work{grid-template-columns:1fr}
@@ -261,7 +258,7 @@ footer a:hover{color:var(--y)}
 <!-- ══════════════════ Marquee band (speed reacts to scroll velocity) ══════════════════ -->
 <div class="marquee" aria-hidden="true"><div class="track" id="mq"></div></div>
 
-<!-- ══════════════════ 60-SECOND RULE — pinned countdown scrubbed by scroll ══════════════════ -->
+<!-- ══════════════════ 60-SECOND RULE — counts down once when it comes into view ══════════════════ -->
 <section id="rule" aria-label="The 60-second rule">
   <div class="pin">
     <svg class="ring" viewBox="0 0 100 100" aria-hidden="true">
@@ -277,15 +274,14 @@ footer a:hover{color:var(--y)}
   </div>
 </section>
 
-<!-- ══════════════════ OFFER LADDER — vertical scroll drives a horizontal strip ══════════════════ -->
+<!-- ══════════════════ OFFER LADDER — plain grid, normal scroll ══════════════════ -->
 <section id="ladder" aria-label="Systems and pricing">
   <div class="pin">
     <div class="head">
       <h2>Pick your<br/><span class="y">rung.</span></h2>
-      <div class="steps" id="ladderStep">01 / 04 — fixed prices, in writing</div>
+      <div class="steps">Fixed prices, in writing</div>
     </div>
     <div class="strip" id="strip"><!-- cards injected from OFFERS below --></div>
-    <div class="ladder-bar"><i id="ladderBar"></i></div>
   </div>
 </section>
 
@@ -475,10 +471,9 @@ playIntro();
    SCROLL ENGINE — one rAF loop; scrollY read once per frame.
    ═════════════════════════════════════════════════════════════════════ */
 const $ = s => document.querySelector(s);
-const rule = $('#rule'), ladder = $('#ladder'), finalSec = $('#final');
+const rule = $('#rule'), finalSec = $('#final');
 const progress = $('#progress');
 const countEl = $('#count'), ringArc = $('#ringArc'), stamp = $('#stamp');
-const ladderBar = $('#ladderBar'), ladderStep = $('#ladderStep');
 const finalBg = $('#finalBg'), fills = [...document.querySelectorAll('#final .fill')];
 const mq = $('#mq');
 
@@ -505,24 +500,6 @@ function tick(now) {
   mqX -= (0.6 + Math.min(18, Math.abs(vel) * 0.25)) * (dt / 16);
   const half = mq.scrollWidth / 2; if (half && -mqX > half) mqX += half;
   mq.style.transform = `translateX(${mqX}px)`;
-
-  /* ── 60-second rule: countdown 60 → 0 pinned ── */
-  const rp = sectionProgress(rule, y);
-  const secs = Math.max(0, Math.ceil(60 * (1 - clamp(rp / 0.8))));
-  countEl.firstChild.nodeValue = String(secs).padStart(2, '0');
-  ringArc.style.strokeDashoffset = 289.03 * (1 - clamp(rp / 0.8));
-  const sp = clamp((rp - 0.8) / 0.08);
-  stamp.style.transform = `scale(${easeOut(sp)}) rotate(${-8 + 8 * sp}deg)`;
-  countEl.style.transform = `scale(${1 - 0.05 * sp})`;
-
-  /* ── Ladder: vertical scroll → horizontal strip ── */
-  const lp = sectionProgress(ladder, y);
-  const maxX = Math.max(0, strip.scrollWidth - innerWidth);
-  strip.style.transform = `translate3d(${-easeInOutQuad(lp) * maxX}px,0,0)`;
-  ladderBar.style.transform = `scaleX(${lp})`;
-  const step = Math.min(OFFERS.length, Math.floor(lp * OFFERS.length) + 1);
-  const stepTxt = `${String(step).padStart(2, '0')} / 04 — fixed prices, in writing`;
-  if (ladderStep.textContent !== stepTxt) ladderStep.textContent = stepTxt;
 
   /* ── Final: background dawn swells in, yellow wipes through outline type ── */
   const pp = sectionProgress(finalSec, y);
@@ -602,6 +579,19 @@ $('#home').addEventListener('click', e => {
   glideTo(0, Math.min(1600, 500 + scrollY / 8), playIntro);
 });
 ['wheel', 'touchstart', 'keydown'].forEach(ev => addEventListener(ev, () => { if (glideRAF) stopGlide(); clearTimeout(autoGlide); }, { passive: true }));
+
+/* ── 60-second rule: plays a 60 → 00 countdown once when the section comes into view (not scroll-driven) ── */
+function runCountdown() {
+  const dur = reduceMotion ? 0 : 2400, t0 = performance.now();
+  const step = now => { const t = dur ? clamp((now - t0) / dur) : 1, e = 1 - Math.pow(1 - t, 2);
+    countEl.firstChild.nodeValue = String(Math.max(0, Math.ceil(60 * (1 - e)))).padStart(2, '0');
+    ringArc.style.strokeDashoffset = 289.03 * (1 - e);
+    if (t < 1) requestAnimationFrame(step);
+    else { stamp.style.transition = 'transform .5s cubic-bezier(.34,1.56,.64,1)'; stamp.style.transform = 'scale(1) rotate(0deg)'; } };
+  requestAnimationFrame(step);
+}
+const ruleIO = new IntersectionObserver(es => { if (es[0].isIntersecting) { runCountdown(); ruleIO.disconnect(); } }, { threshold: .45 });
+ruleIO.observe(rule);
 
 /* ── IntersectionObserver reveals for regular content ── */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15, rootMargin: '0px 0px -8% 0px' });
