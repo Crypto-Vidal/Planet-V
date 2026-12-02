@@ -82,25 +82,20 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:
 
 /* ───────────────────────── Intro film ───────────────────────── */
 html.locked,html.locked body{overflow:hidden;height:100%}
-#intro{position:relative;height:100vh;height:100svh;overflow:hidden;background:var(--k)}
-/* the video element is sized like object-fit:cover (16:9, overflowing the screen) so it can scale down to full width on phones */
-#intro video{position:absolute;left:50%;top:50%;width:max(100vw,177.78vh);height:max(100vh,56.25vw);object-fit:fill;
-  transform:translate(-50%,-50%);transform-origin:50% 50%;transition:opacity .6s ease}
-#intro video{opacity:1}
-#intro.out video{opacity:0;transition:opacity 1.4s ease}
-#intro .veil{background:radial-gradient(120% 80% at 50% 50%,transparent 45%,rgba(8,8,7,.7) 100%)}
-.lab-line{position:absolute;z-index:6;left:50%;top:50%;transform:translate(-50%,-46%);margin:0;text-align:center;width:max-content;max-width:94vw;
-  font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:.88;font-size:clamp(56px,10.5vw,190px);
-  text-shadow:0 2px 40px rgba(0,0,0,.6);opacity:0;transition:opacity .7s ease,transform 1.2s cubic-bezier(.16,1,.3,1);pointer-events:none}
-.lab-line.on{opacity:1;transform:translate(-50%,-50%)}
+#stage{position:relative;height:340vh}
+#stage .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--k)}
+#cam{position:absolute;inset:0;will-change:transform}
+/* the video is sized like object-fit:cover (16:9, overflowing the screen) so JS knows exactly where the monitor sits */
+#cam video{position:absolute;left:50%;top:50%;width:max(100vw,177.78vh);height:max(100vh,56.25vw);object-fit:fill;transform:translate(-50%,-50%)}
+#stage .veil{background:radial-gradient(120% 80% at 50% 50%,transparent 45%,rgba(8,8,7,.7) 100%);transition:opacity .6s}
 .skip{position:absolute;z-index:8;right:var(--pad);bottom:calc(26px + env(safe-area-inset-bottom));background:rgba(8,8,7,.35);border:1px solid rgba(244,241,230,.25);color:rgba(244,241,230,.7);
   font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;padding:10px 14px;cursor:pointer;transition:opacity .4s,border-color .3s}
 .skip:hover{border-color:var(--y);color:var(--y)}
-#intro.ended .skip{opacity:0;pointer-events:none}
+#stage.ended .skip{opacity:0;pointer-events:none}
 .cue-down{position:absolute;z-index:8;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translateX(-50%);width:28px;height:56px;opacity:0;transition:opacity .8s .4s;pointer-events:none}
 .cue-down i{position:absolute;left:50%;top:0;width:1px;height:100%;background:linear-gradient(var(--y),transparent);animation:cue 1.6s ease-in-out infinite;transform-origin:top}
-#intro.ended .cue-down{opacity:1;pointer-events:auto}
-@media (max-width:768px){.lab-line{font-size:clamp(50px,15vw,84px)}}
+#stage.ended .cue-down{opacity:1;pointer-events:auto}
+#stage.pushing .cue-down{opacity:0}
 
 /* ───────────────────────── Marquee ───────────────────────── */
 .marquee{position:relative;z-index:2;background:linear-gradient(90deg,var(--y),var(--v));color:var(--k);overflow:hidden;white-space:nowrap;padding:18px 0;transform:rotate(-2deg) scale(1.04);margin:34px 0 0}
@@ -168,9 +163,11 @@ section.block{position:relative;padding:clamp(96px,14vh,180px) var(--pad)}
 .wk:hover .go{transform:none;opacity:1}
 
 /* ───────────────────────── Final ───────────────────────── */
-#final{position:relative;height:220vh}
-#final .pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 var(--pad);overflow:hidden}
-#final .bg{position:absolute;inset:0;background:url(../scroll/assets/img/dynasty.webp) center/cover;opacity:0;transform:scale(1.15);will-change:opacity,transform}
+/* the site layer: laid out at full viewport size, then shrunk + clipped onto the monitor screen by JS */
+#final{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 var(--pad);
+  overflow:hidden;background:var(--k);transform-origin:50% 50%;opacity:0;will-change:transform,opacity,clip-path;pointer-events:none}
+#stage.live #final{pointer-events:auto}
+#final .bg{position:absolute;inset:0;background:url(../scroll/assets/img/dynasty.webp) center/cover;opacity:.7}
 #final .bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
 #final .bg::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 50%,rgba(8,8,7,.35),rgba(8,8,7,.92))}
 #final h2{position:relative;font-family:var(--display);font-weight:400;font-size:clamp(76px,16vw,260px);line-height:.82;text-transform:uppercase}
@@ -227,28 +224,26 @@ footer a:hover{color:var(--y)}
 
 <main id="top">
 
-<!-- ══════════════════ INTRO — the lab film plays on arrival, ends on the monitor logo, then eases into the site ══════════════════ -->
-<section id="intro" aria-label="Dynasty Labz intro film">
-  <video id="introVid" muted playsinline preload="auto" aria-hidden="true"></video>
-  <div class="veil"></div>
-  <div class="scanline"></div>
-  <div class="grain"></div>
-  <button id="skip" class="skip" type="button" aria-label="Skip intro">Skip ›</button>
-  <a id="cue" class="cue-down" href="#rule" aria-label="Scroll to the site"><i></i></a>
-</section>
-
-<!-- ══════════════════ BUILD THE DYNASTY — right after the film — scroll wipes yellow into the outline type ══════════════════ -->
-<section id="final" aria-label="Get started">
+<!-- ══════════════════ STAGE — the garage film plays, freezes on the lab monitor, the site appears ON that screen,
+     and scrolling pushes the camera into the monitor until the screen becomes the website ══════════════════ -->
+<section id="stage" aria-label="Dynasty Labz">
   <div class="pin">
-    <div class="bg" id="finalBg"><video id="labVid" muted loop playsinline preload="none" aria-hidden="true"></video></div>
-    <span class="kicker" style="position:relative">Free · 2 minutes · no call required</span>
-    <h2><span class="fill" data-t="Build the">Build the</span><span class="fill" data-t="dynasty.">dynasty.</span></h2>
-    <p>Answer a few questions and we map exactly where jobs are slipping — missed calls, slow replies, dropped follow-ups — and what it's costing you every month.</p>
-    <div class="ctas">
-      <a class="btn solid" href="https://planet-v.vercel.app/start?offer=audit" target="_blank" rel="noopener noreferrer">Start the free leak audit <span class="arr">→</span></a>
-      <a class="btn" href="https://calendly.com/vcrypto1991/30min" target="_blank" rel="noopener noreferrer">Book a 30-min call</a>
+    <div id="cam"><video id="introVid" muted playsinline preload="auto" aria-hidden="true"></video></div>
+    <div class="veil" id="stageVeil"></div>
+    <div class="grain"></div>
+    <div id="final">
+      <div class="bg" id="finalBg"><video id="labVid" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+      <span class="kicker" style="position:relative">Free · 2 minutes · no call required</span>
+      <h2><span class="fill" data-t="Build the">Build the</span><span class="fill" data-t="dynasty.">dynasty.</span></h2>
+      <p>Answer a few questions and we map exactly where jobs are slipping — missed calls, slow replies, dropped follow-ups — and what it's costing you every month.</p>
+      <div class="ctas">
+        <a class="btn solid" href="https://planet-v.vercel.app/start?offer=audit" target="_blank" rel="noopener noreferrer">Start the free leak audit <span class="arr">→</span></a>
+        <a class="btn" href="https://calendly.com/vcrypto1991/30min" target="_blank" rel="noopener noreferrer">Book a 30-min call</a>
+      </div>
+      <div class="terms">Back in your inbox within 24 hours</div>
     </div>
-    <div class="terms">Back in your inbox within 24 hours</div>
+    <button id="skip" class="skip" type="button" aria-label="Skip intro">Skip ›</button>
+    <a id="cue" class="cue-down" href="#rule" aria-label="Scroll into the screen"><i></i></a>
   </div>
 </section>
 
@@ -401,55 +396,56 @@ function makeSeq(dir, count, per, stripOrder) {
 }
 
 /* ═════════════════════════════════════════════════════════════════════
-   INTRO — the lab film auto-plays on arrival (muted + playsinline, so
-   iOS allows it). It ends on the monitor logo, holds, then eases the
-   page down into the site. Skip, scroll-wheel/touch, or reduced-motion
-   end it early. The nav logo replays it.
+   STAGE — the garage film auto-plays (muted + playsinline so iOS allows
+   it) and freezes on the lab monitor. The website then lights up ON that
+   monitor; scrolling (or a short auto-glide) pushes the camera into the
+   screen until the screen IS the website. Then the yellow wipe runs and
+   the page carries on as a normal site. The nav logo replays it all.
    ═════════════════════════════════════════════════════════════════════ */
 const loaderEl = document.getElementById('loader'), loadBar = document.getElementById('loadBar'), loadPct = document.getElementById('loadPct');
-const intro = document.getElementById('intro'), vid = document.getElementById('introVid');
+const stage = document.getElementById('stage'), cam = document.getElementById('cam'), vid = document.getElementById('introVid');
+const screenEl = document.getElementById('final'), stageVeil = document.getElementById('stageVeil');
 const skipBtn = document.getElementById('skip');
 const PLAY_RATE = 1.1;
+/* where the monitor's screen sits in the 1280×720 film frame (measured on the freeze frame) */
+const fills = [...document.querySelectorAll('#final .fill')];
+const SCR = { x0: 248 / 1280, x1: 1000 / 1280, y0: 158 / 720, y1: 496 / 720 }, BEZEL_W = (1010 - 238) / 1280;
 vid.poster = 'assets/garage-first.jpg';
-{ const w = isMobile ? '960' : '1280';   // MP4 (H.264) first for Safari/Chrome; WebM (VP9) fallback for browsers without H.264
+{ const w = isMobile ? '960' : '1280';   // MP4 (H.264) first for Safari/Chrome; WebM (VP9) fallback
   for (const [ext, type] of [['mp4', 'video/mp4'], ['webm', 'video/webm']]) { const so = document.createElement('source'); so.src = `assets/garage-${w}.${ext}`; so.type = type; vid.appendChild(so); }
   vid.load(); }
 let introState = 'idle';             // idle → playing → ended
-let autoGlide = 0;
+let autoGlide = 0, endedAt = 0;
 function hideLoader() { loaderEl.classList.add('done'); }
 function lock(on) { document.documentElement.classList.toggle('locked', on); }
-/* where the film hands off: the "Build the dynasty" section, partway into its yellow wipe */
-function finalTarget() { const f = document.getElementById('final'); return f.offsetTop + (f.offsetHeight - innerHeight) * 0.55; }
-/* Hand-off: the film dissolves out (with a slow push) while the page glides down onto "Build the dynasty". */
+function pushSpan() { return innerHeight * 1.2; }          // scroll distance of the push into the screen
+function wipeSpan() { return innerHeight * 1.2; }          // then the yellow wipe
+
 function endIntro(fromSkip) {
   if (introState === 'ended') return;
-  introState = 'ended';
-  intro.classList.add('ended', 'out');
-  lock(false);
-  if (reduceMotion) { vid.pause(); scrollTo(0, finalTarget()); return; }
-  autoGlide = setTimeout(() => glideTo(finalTarget(), 2600, () => { vid.pause(); intro.classList.remove('out', 'pan'); }), fromSkip ? 0 : 150);
+  introState = 'ended'; endedAt = performance.now();
+  vid.pause();
+  if (fromSkip || vid.currentTime < (vid.duration || 99) - 0.1) { try { vid.currentTime = Math.max(0, (vid.duration || 17) - 0.04); } catch (e) {} }
+  stage.classList.add('ended'); lock(false);
+  if (reduceMotion) return;
+  // if they don't scroll, take them in after a beat
+  autoGlide = setTimeout(() => { if (scrollY < 4) glideTo(pushSpan() + wipeSpan() * 0.55, 3200); }, fromSkip ? 900 : 2200);
 }
 function playIntro() {
   clearTimeout(autoGlide);
-  intro.classList.remove('ended', 'out', 'pan');
+  stage.classList.remove('ended', 'pushing', 'live');
   if (reduceMotion) { hideLoader(); vid.poster = 'assets/garage-end.jpg'; introState = 'playing'; endIntro(true); return; }
   introState = 'playing'; lock(true);
   try { vid.currentTime = 0; } catch (e) {}
   vid.playbackRate = PLAY_RATE;
   const p = vid.play();
-  if (p && p.catch) p.catch(() => { hideLoader(); vid.poster = 'assets/garage-end.jpg'; introState = 'ended'; lock(false); }); // autoplay blocked (e.g. Low Power Mode): show the logo frame, let them scroll
+  if (p && p.catch) p.catch(() => { hideLoader(); vid.poster = 'assets/garage-end.jpg'; endIntro(true); }); // autoplay blocked (Low Power Mode): go straight to the monitor
 }
-/* Phones can't fit the full end logo, so they hand off a few seconds early — while the logo is still small on his monitor. */
-const HANDOFF_BEFORE_END = 0.3;   // the end frame (logo small on the screen) fits phones too, so everyone sees it
 vid.addEventListener('canplay', hideLoader, { once: true });
 vid.addEventListener('progress', () => {
   if (!vid.duration || !vid.buffered.length) return;
   const pct = Math.min(100, Math.round(vid.buffered.end(vid.buffered.length - 1) / Math.min(6, vid.duration) * 100));
   loadBar.style.width = pct + '%'; loadPct.textContent = `LOADING FILM ${pct}%`;
-});
-vid.addEventListener('timeupdate', () => {
-  const t = vid.currentTime;
-  if (introState === 'playing' && vid.duration && t > vid.duration - HANDOFF_BEFORE_END) endIntro(false);
 });
 vid.addEventListener('ended', () => endIntro(false));
 skipBtn.addEventListener('click', () => endIntro(true));
@@ -457,16 +453,58 @@ skipBtn.addEventListener('click', () => endIntro(true));
   if (introState === 'playing' && (ev !== 'keydown' || ['ArrowDown', 'PageDown', ' ', 'End'].includes(e.key))) endIntro(true);
 }, { passive: true }));
 setTimeout(hideLoader, 7000); // never trap a slow connection behind the loader
+
+/* Camera maths. The film frame is drawn "cover" into the viewport; S = the monitor's screen rect in px.
+   A camera state is (Z, M): scale Z about the screen centre C, with C moved to point M.
+   The site layer is laid out full-viewport and mapped onto the screen with the same camera, so both move as one. */
+function updateStage(y) {
+  const vw = innerWidth, vh = innerHeight;
+  const W = Math.max(vw, vh * 16 / 9), H = Math.max(vh, vw * 9 / 16), L = (vw - W) / 2, T = (vh - H) / 2;
+  const sx = L + SCR.x0 * W, sw = (SCR.x1 - SCR.x0) * W, sy = T + SCR.y0 * H, sh = (SCR.y1 - SCR.y0) * H;
+  const C = { x: sx + sw / 2, y: sy + sh / 2 }, V = { x: vw / 2, y: vh / 2 };
+  // settle: on narrow screens pull back so the whole monitor fits, and centre it (time-based, 1.2s after the film ends)
+  const z0 = Math.min(1, 0.94 * vw / (BEZEL_W * W));
+  const settle = introState === 'ended' ? easeOut(clamp((performance.now() - endedAt) / 1200)) : 0;
+  const zA = 1 + (z0 - 1) * settle;
+  const MA = z0 < 1 ? { x: C.x + (V.x - C.x) * settle, y: C.y + (V.y - C.y) * settle } : C;
+  // push: scroll drives the camera from the settled framing into the screen (screen width → viewport width)
+  const p = introState === 'ended' ? clamp(y / pushSpan()) : 0;
+  const e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+  const zEnd = vw / sw;
+  const Z = zA * Math.pow(zEnd / zA, e);
+  const M = { x: MA.x + (V.x - MA.x) * e, y: MA.y + (V.y - MA.y) * e };
+  cam.style.transformOrigin = `${C.x}px ${C.y}px`;
+  cam.style.transform = `translate(${M.x - C.x}px,${M.y - C.y}px) scale(${Z})`;
+  cam.style.opacity = 1 - clamp((e - 0.8) / 0.2);
+  stageVeil.style.opacity = 1 - e;
+  // site layer on the screen
+  const sc = sw * Z / vw;
+  const open = clamp((e - 0.55) / 0.45);                      // the screen's edges open out to the full viewport at the end
+  // frame the headline on the monitor: the layer point F (the headline's middle) sits at the screen centre
+  const band = sh * vw / sw, h2 = screenEl.querySelector('h2');
+  const F = clamp(h2.offsetTop + h2.offsetHeight * 0.62, band / 2, vh - band / 2);
+  const shiftY = (V.y - F) * (1 - open);
+  const insT = Math.max(0, F - band / 2) * (1 - open), insB = Math.max(0, vh - F - band / 2) * (1 - open), rad = 10 * (1 - open);
+  const appear = introState === 'ended' ? clamp((performance.now() - endedAt - 250) / 700) : 0;
+  screenEl.style.opacity = appear;
+  screenEl.style.transform = `translate(${M.x - V.x}px,${M.y - V.y}px) scale(${sc}) translateY(${shiftY}px)`;
+  screenEl.style.clipPath = `inset(${insT}px 0 ${insB}px 0 round ${rad / Math.max(sc, .01)}px)`;
+  stage.classList.toggle('pushing', p > 0.02);
+  stage.classList.toggle('live', e > 0.98);
+  // then the yellow wipe through the outline type
+  const pp = clamp((y - pushSpan()) / wipeSpan());
+  fills.forEach((f, k) => f.style.setProperty('--wipe', `${100 - clamp((pp - k * 0.18) / 0.45) * 100}%`));
+}
 playIntro();
 
 /* ═════════════════════════════════════════════════════════════════════
    SCROLL ENGINE — one rAF loop; scrollY read once per frame.
    ═════════════════════════════════════════════════════════════════════ */
 const $ = s => document.querySelector(s);
-const rule = $('#rule'), finalSec = $('#final');
+const rule = $('#rule');
 const progress = $('#progress');
 const countEl = $('#count'), ringArc = $('#ringArc'), stamp = $('#stamp');
-const finalBg = $('#finalBg'), fills = [...document.querySelectorAll('#final .fill')];
+
 const mq = $('#mq');
 
 let vh = innerHeight, docH = 0;
@@ -493,11 +531,7 @@ function tick(now) {
   const half = mq.scrollWidth / 2; if (half && -mqX > half) mqX += half;
   mq.style.transform = `translateX(${mqX}px)`;
 
-  /* ── Final: background dawn swells in, yellow wipes through outline type ── */
-  const pp = sectionProgress(finalSec, y);
-  finalBg.style.opacity = 0.55 + clamp(pp * 1.6) * 0.35;
-  finalBg.style.transform = `scale(${1.15 - 0.15 * easeOut(pp)})`;
-  fills.forEach((f, k) => f.style.setProperty('--wipe', `${100 - clamp((pp - k * 0.18) / 0.45) * 100}%`));
+  updateStage(y);
 
   requestAnimationFrame(tick);
 }
