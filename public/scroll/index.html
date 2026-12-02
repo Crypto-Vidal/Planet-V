@@ -174,6 +174,7 @@ section.block{position:relative;padding:clamp(96px,14vh,180px) var(--pad)}
 #final{position:relative;height:220vh}
 #final .pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 var(--pad);overflow:hidden}
 #final .bg{position:absolute;inset:0;background:url(assets/img/dynasty.webp) center/cover;opacity:0;transform:scale(1.15);will-change:opacity,transform}
+#final .bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
 #final .bg::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 50%,rgba(8,8,7,.35),rgba(8,8,7,.92))}
 #final h2{position:relative;font-family:var(--display);font-weight:400;font-size:clamp(76px,16vw,260px);line-height:.82;text-transform:uppercase}
 #final h2 .fill{display:block;color:transparent;-webkit-text-stroke:1.5px var(--y);position:relative}
@@ -243,7 +244,7 @@ footer a:hover{color:var(--y)}
 <!-- ══════════════════ BUILD THE DYNASTY — right after the film — scroll wipes yellow into the outline type ══════════════════ -->
 <section id="final" aria-label="Get started">
   <div class="pin">
-    <div class="bg" id="finalBg"></div>
+    <div class="bg" id="finalBg"><video id="labVid" muted loop playsinline preload="none" aria-hidden="true"></video></div>
     <span class="kicker" style="position:relative">Free · 2 minutes · no call required</span>
     <h2><span class="fill" data-t="Build the">Build the</span><span class="fill" data-t="dynasty.">dynasty.</span></h2>
     <p>Answer a few questions and we map exactly where jobs are slipping — missed calls, slow replies, dropped follow-ups — and what it's costing you every month.</p>
@@ -579,6 +580,13 @@ $('#home').addEventListener('click', e => {
   glideTo(0, Math.min(1600, 500 + scrollY / 8), playIntro);
 });
 ['wheel', 'touchstart', 'keydown'].forEach(ev => addEventListener(ev, () => { if (glideRAF) stopGlide(); clearTimeout(autoGlide); }, { passive: true }));
+
+/* ── Build the dynasty: the lab loop (hooded builder at his desk) plays only while the section is near the screen ── */
+{ const lv = document.getElementById('labVid'), w = isMobile ? '960' : '1280';
+  lv.poster = 'assets/img/dynasty.webp';
+  for (const [ext, type] of [['mp4', 'video/mp4'], ['webm', 'video/webm']]) { const so = document.createElement('source'); so.src = `assets/intro/lab-${w}.${ext}`; so.type = type; lv.appendChild(so); }
+  if (!reduceMotion) new IntersectionObserver(es => { es[0].isIntersecting ? (lv.preload = 'auto', lv.play().catch(() => {})) : lv.pause(); }, { rootMargin: '200px 0px' }).observe(document.getElementById('final'));
+}
 
 /* ── 60-second rule: plays a 60 → 00 countdown once when the section comes into view (not scroll-driven) ── */
 function runCountdown() {
