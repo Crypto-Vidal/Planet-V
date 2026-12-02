@@ -85,9 +85,12 @@ html.locked,html.locked body{overflow:hidden;height:100%}
 #intro{position:relative;height:100vh;height:100svh;overflow:hidden;background:var(--k)}
 /* the video element is sized like object-fit:cover (16:9, overflowing the screen) so it can scale down to full width on phones */
 #intro video{position:absolute;left:50%;top:50%;width:max(100vw,177.78vh);height:max(100vh,56.25vw);object-fit:fill;
-  transform:translate(-50%,-50%);transform-origin:50% 50%;transition:transform 1.4s cubic-bezier(.16,1,.3,1)}
-#intro.fit video{transform:translate(-50%,-50%) translateY(var(--lift,0)) scale(var(--fit,1));
-  -webkit-mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent)}
+  transform:translate(-50%,-50%);transform-origin:50% 50%;transition:opacity .6s ease}
+#intro video{opacity:1}
+/* phones: a slow drift that centres the monitor logo before the hand-off */
+#intro.pan video{transform:translate(calc(-50% - 12vh),-50%);transition:transform 3.2s cubic-bezier(.45,0,.25,1),opacity .6s ease}
+#intro.pan.out video{transform:translate(calc(-50% - 12vh),-50%) scale(1.04)}
+#intro.out video{opacity:0;transition:opacity 1.6s ease,transform 2.4s cubic-bezier(.45,0,.2,1);transform:translate(-50%,-50%) scale(1.04)}
 #intro .veil{background:radial-gradient(120% 80% at 50% 50%,transparent 45%,rgba(8,8,7,.7) 100%)}
 .lab-line{position:absolute;z-index:6;left:50%;top:50%;transform:translate(-50%,-46%);margin:0;text-align:center;width:max-content;max-width:94vw;
   font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:.88;font-size:clamp(56px,10.5vw,190px);
@@ -240,6 +243,21 @@ footer a:hover{color:var(--y)}
   <a id="cue" class="cue-down" href="#rule" aria-label="Scroll to the site"><i></i></a>
 </section>
 
+<!-- ══════════════════ BUILD THE DYNASTY — right after the film — scroll wipes yellow into the outline type ══════════════════ -->
+<section id="final" aria-label="Get started">
+  <div class="pin">
+    <div class="bg" id="finalBg"></div>
+    <span class="kicker" style="position:relative">Free · 2 minutes · no call required</span>
+    <h2><span class="fill" data-t="Build the">Build the</span><span class="fill" data-t="dynasty.">dynasty.</span></h2>
+    <p>Answer a few questions and we map exactly where jobs are slipping — missed calls, slow replies, dropped follow-ups — and what it's costing you every month.</p>
+    <div class="ctas">
+      <a class="btn solid" href="https://planet-v.vercel.app/start?offer=audit" target="_blank" rel="noopener noreferrer">Start the free leak audit <span class="arr">→</span></a>
+      <a class="btn" href="https://calendly.com/vcrypto1991/30min" target="_blank" rel="noopener noreferrer">Book a 30-min call</a>
+    </div>
+    <div class="terms">Back in your inbox within 24 hours</div>
+  </div>
+</section>
+
 <!-- ══════════════════ Marquee band (speed reacts to scroll velocity) ══════════════════ -->
 <div class="marquee" aria-hidden="true"><div class="track" id="mq"></div></div>
 
@@ -289,20 +307,7 @@ footer a:hover{color:var(--y)}
   </div>
 </section>
 
-<!-- ══════════════════ FINAL CTA — scroll wipes yellow into the outline type ══════════════════ -->
-<section id="final" aria-label="Get started">
-  <div class="pin">
-    <div class="bg" id="finalBg"></div>
-    <span class="kicker" style="position:relative">Free · 2 minutes · no call required</span>
-    <h2><span class="fill" data-t="Build the">Build the</span><span class="fill" data-t="dynasty.">dynasty.</span></h2>
-    <p>Answer a few questions and we map exactly where jobs are slipping — missed calls, slow replies, dropped follow-ups — and what it's costing you every month.</p>
-    <div class="ctas">
-      <a class="btn solid" href="https://planet-v.vercel.app/start?offer=audit" target="_blank" rel="noopener noreferrer">Start the free leak audit <span class="arr">→</span></a>
-      <a class="btn" href="https://calendly.com/vcrypto1991/30min" target="_blank" rel="noopener noreferrer">Book a 30-min call</a>
-    </div>
-    <div class="terms">Back in your inbox within 24 hours</div>
-  </div>
-</section>
+
 
 </main>
 
@@ -420,31 +425,32 @@ vid.poster = 'assets/intro/first.jpg';
 let introState = 'idle';             // idle → playing → ended
 let autoGlide = 0;
 function hideLoader() { loaderEl.classList.add('done'); }
-function fitForPortrait() {          // phones: pull back to full width + lift so the whole logo shows above the fold
-  const portrait = innerWidth < innerHeight;
-  const cover = innerHeight * 16 / 9;
-  intro.style.setProperty('--fit', portrait ? (innerWidth / cover).toFixed(3) : 1);
-  intro.style.setProperty('--lift', portrait ? '-8vh' : '0px');
-}
 function lock(on) { document.documentElement.classList.toggle('locked', on); }
+/* where the film hands off: the "Build the dynasty" section, partway into its yellow wipe */
+function finalTarget() { const f = document.getElementById('final'); return f.offsetTop + (f.offsetHeight - innerHeight) * 0.55; }
+/* Hand-off: the film dissolves out (with a slow push) while the page glides down onto "Build the dynasty". */
 function endIntro(fromSkip) {
   if (introState === 'ended') return;
   introState = 'ended';
-  lock(false); labLine.classList.remove('on');
-  if (fromSkip || vid.ended || vid.currentTime < vid.duration - 0.05) { vid.pause(); try { vid.currentTime = Math.max(0, (vid.duration || 24) - 0.05); } catch (e) {} }
-  fitForPortrait(); intro.classList.add('fit', 'ended');
-  if (!fromSkip && !reduceMotion) autoGlide = setTimeout(() => glideTo(document.querySelector('.marquee').offsetTop - innerHeight * 0.12, 1700), 1400);
+  labLine.classList.remove('on');
+  intro.classList.add('ended', 'out');
+  lock(false);
+  if (reduceMotion) { vid.pause(); scrollTo(0, finalTarget()); return; }
+  autoGlide = setTimeout(() => glideTo(finalTarget(), 2600, () => { vid.pause(); intro.classList.remove('out', 'pan'); }), fromSkip ? 0 : 150);
 }
 function playIntro() {
   clearTimeout(autoGlide);
-  intro.classList.remove('fit', 'ended');
+  intro.classList.remove('ended', 'out', 'pan');
   if (reduceMotion) { hideLoader(); vid.poster = 'assets/intro/end.jpg'; introState = 'playing'; endIntro(true); return; }
   introState = 'playing'; lock(true);
   try { vid.currentTime = 0; } catch (e) {}
   vid.playbackRate = PLAY_RATE;
   const p = vid.play();
-  if (p && p.catch) p.catch(() => { hideLoader(); vid.poster = 'assets/intro/end.jpg'; endIntro(true); }); // autoplay blocked (e.g. Low Power Mode)
+  if (p && p.catch) p.catch(() => { hideLoader(); vid.poster = 'assets/intro/end.jpg'; introState = 'ended'; lock(false); }); // autoplay blocked (e.g. Low Power Mode): show the logo frame, let them scroll
 }
+/* Phones can't fit the full end logo, so they hand off a few seconds early — while the logo is still small on his monitor. */
+const HANDOFF_BEFORE_END = isMobile ? 6.2 : 0.35;
+const PAN_BEFORE_END = 9.0;     // phones start the centring drift here
 vid.addEventListener('canplay', hideLoader, { once: true });
 vid.addEventListener('progress', () => {
   if (!vid.duration || !vid.buffered.length) return;
@@ -454,14 +460,14 @@ vid.addEventListener('progress', () => {
 vid.addEventListener('timeupdate', () => {
   const t = vid.currentTime;
   labLine.classList.toggle('on', introState === 'playing' && t >= LAB_LINE[0] && t <= LAB_LINE[1]);
-  if (introState === 'playing' && vid.duration && t > vid.duration - 1.3) { fitForPortrait(); intro.classList.add('fit'); }
+  if (introState === 'playing' && isMobile && vid.duration && t > vid.duration - PAN_BEFORE_END) intro.classList.add('pan');
+  if (introState === 'playing' && vid.duration && t > vid.duration - HANDOFF_BEFORE_END) endIntro(false);
 });
 vid.addEventListener('ended', () => endIntro(false));
 skipBtn.addEventListener('click', () => endIntro(true));
 ['wheel', 'touchmove', 'keydown'].forEach(ev => addEventListener(ev, e => {
   if (introState === 'playing' && (ev !== 'keydown' || ['ArrowDown', 'PageDown', ' ', 'End'].includes(e.key))) endIntro(true);
 }, { passive: true }));
-addEventListener('resize', () => { if (intro.classList.contains('fit')) fitForPortrait(); });
 setTimeout(hideLoader, 7000); // never trap a slow connection behind the loader
 playIntro();
 
@@ -520,7 +526,7 @@ function tick(now) {
 
   /* ── Final: background dawn swells in, yellow wipes through outline type ── */
   const pp = sectionProgress(finalSec, y);
-  finalBg.style.opacity = clamp(pp * 1.6) * 0.9;
+  finalBg.style.opacity = 0.55 + clamp(pp * 1.6) * 0.35;
   finalBg.style.transform = `scale(${1.15 - 0.15 * easeOut(pp)})`;
   fills.forEach((f, k) => f.style.setProperty('--wipe', `${100 - clamp((pp - k * 0.18) / 0.45) * 100}%`));
 
