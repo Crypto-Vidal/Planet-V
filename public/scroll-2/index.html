@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<script>/* Serve from any folder: at a clean URL like /scroll (no trailing slash) make relative assets resolve inside it */
+(function(){var p=location.pathname;if(location.protocol.indexOf('http')===0&&!/\/$|\.html?$/.test(p)){var b=document.createElement('base');b.href=p+'/';document.head.appendChild(b);}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>V2 · Dynasty Labz — Every missed call is a job you gave away</title>
+<meta name="description" content="Dynasty Labz builds done-for-you lead systems for Twin Cities home-service contractors — websites, automated lead capture, and AI follow-up that turn missed calls into booked jobs." />
+<meta name="theme-color" content="#080807" />
+<meta property="og:title" content="Dynasty Labz — Build a dynasty, not a leak" />
+<meta property="og:description" content="Websites, lead capture and AI follow-up that turn missed calls into booked jobs. Minneapolis." />
+<meta property="og:image" content="../scroll/assets/img/og.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+/* ───────────────────────── Tokens ───────────────────────── */
+:root{
+  --y:#3ad7f4;--v:#b356f5; --k:#080807; --w:#f4f1e6; --dim:rgba(244,241,230,.62);
+  --display:"Bebas Neue",Impact,"Arial Narrow",sans-serif;
+  --mono:"DM Mono",ui-monospace,Menlo,monospace;
+  --pad:clamp(20px,6vw,96px);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--k);-webkit-text-size-adjust:100%}
+body{background:var(--k);color:var(--w);font-family:var(--mono);font-weight:400;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--y);color:var(--k)}
+.y{color:var(--y)}
+.display{font-family:var(--display);font-weight:400;letter-spacing:.01em;line-height:.9;text-transform:uppercase}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--y)}
+
+/* ───────────────────────── Loader ───────────────────────── */
+#loader{position:fixed;inset:0;z-index:100;background:var(--k);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:22px;transition:opacity .8s ease,visibility .8s}
+#loader.done{opacity:0;visibility:hidden}
+#loader .mark{font-family:var(--display);font-size:clamp(48px,9vw,120px);line-height:.9}
+#loader img{width:84px;height:84px;mix-blend-mode:screen;animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:translateY(-6px) scale(1.06);filter:drop-shadow(0 0 18px rgba(58,215,244,.6))}}
+#loader .bar{width:min(320px,60vw);height:2px;background:rgba(58,215,244,.15);overflow:hidden}
+#loader .bar i{display:block;height:100%;width:0;background:var(--y);transition:width .2s linear}
+#loader .pct{font-size:11px;letter-spacing:.3em;color:var(--dim)}
+
+/* ───────────────────────── Nav / chrome ───────────────────────── */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:22px var(--pad);padding-top:max(22px,env(safe-area-inset-top));mix-blend-mode:normal}
+.logo{font-family:var(--display);font-size:26px;letter-spacing:.04em;display:inline-flex;align-items:center;gap:10px;cursor:pointer;background:none;border:0;color:var(--w)}
+.logo img{width:40px;height:40px;mix-blend-mode:screen;transition:transform .5s cubic-bezier(.16,1,.3,1),filter .4s;filter:drop-shadow(0 0 0 rgba(58,215,244,0))}
+.logo:hover img{transform:translateY(-3px) rotate(-8deg) scale(1.12);filter:drop-shadow(0 0 14px rgba(58,215,244,.7))}
+.logo .rw{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--y);opacity:0;transform:translateX(-6px);transition:.35s}
+.logo:hover .rw{opacity:1;transform:none}
+@keyframes spin{to{transform:rotate(-360deg)}}
+/* ── The mark: logo reveal scrubbed by scroll ── */
+#mark{position:relative;height:280vh}
+#mark .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--k)}
+#mark canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#mark .kicker{position:absolute;z-index:2;top:calc(96px + env(safe-area-inset-top));left:var(--pad)}
+#mark .tag{position:absolute;z-index:2;left:0;right:0;bottom:12vh;text-align:center;padding:0 var(--pad);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);opacity:0;will-change:opacity,transform}
+#mark .tag b{color:var(--y);font-weight:500}
+.logo b{color:var(--y);font-weight:400}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;padding:14px 20px;border:1px solid var(--y);color:var(--y);transition:background .25s,color .25s,transform .25s}
+.btn:hover{background:var(--y);color:var(--k)}
+.btn.solid{background:var(--y);color:var(--k)}
+.btn.solid:hover{background:var(--w);border-color:var(--w)}
+.btn .arr{transition:transform .25s}
+.btn:hover .arr{transform:translateX(4px)}
+#progress{position:fixed;top:0;left:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--y);z-index:60}
+
+/* readability veils + film grain */
+.veil{position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(120% 80% at 50% 50%,transparent 40%,rgba(8,8,7,.75) 100%),
+  linear-gradient(to bottom,rgba(8,8,7,.55),transparent 22%,transparent 62%,rgba(8,8,7,.85))}
+.grain{position:absolute;inset:-50%;pointer-events:none;opacity:.09;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation:grain 1s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+.scanline{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
+
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:30px}
+
+
+
+/* ───────────────────────── Intro film ───────────────────────── */
+html.locked,html.locked body{overflow:hidden;height:100%}
+#intro{position:relative;height:100vh;height:100svh;overflow:hidden;background:var(--k)}
+/* the video element is sized like object-fit:cover (16:9, overflowing the screen) so it can scale down to full width on phones */
+#intro video{position:absolute;left:50%;top:50%;width:max(100vw,177.78vh);height:max(100vh,56.25vw);object-fit:fill;
+  transform:translate(-50%,-50%);transform-origin:50% 50%;transition:opacity .6s ease}
+#intro video{opacity:1}
+#intro.out video{opacity:0;transition:opacity 1.4s ease}
+#intro .veil{background:radial-gradient(120% 80% at 50% 50%,transparent 45%,rgba(8,8,7,.7) 100%)}
+.lab-line{position:absolute;z-index:6;left:50%;top:50%;transform:translate(-50%,-46%);margin:0;text-align:center;width:max-content;max-width:94vw;
+  font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:.88;font-size:clamp(56px,10.5vw,190px);
+  text-shadow:0 2px 40px rgba(0,0,0,.6);opacity:0;transition:opacity .7s ease,transform 1.2s cubic-bezier(.16,1,.3,1);pointer-events:none}
+.lab-line.on{opacity:1;transform:translate(-50%,-50%)}
+.skip{position:absolute;z-index:8;right:var(--pad);bottom:calc(26px + env(safe-area-inset-bottom));background:rgba(8,8,7,.35);border:1px solid rgba(244,241,230,.25);color:rgba(244,241,230,.7);
+  font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;padding:10px 14px;cursor:pointer;transition:opacity .4s,border-color .3s}
+.skip:hover{border-color:var(--y);color:var(--y)}
+#intro.ended .skip{opacity:0;pointer-events:none}
+.cue-down{position:absolute;z-index:8;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translateX(-50%);width:28px;height:56px;opacity:0;transition:opacity .8s .4s;pointer-events:none}
+.cue-down i{position:absolute;left:50%;top:0;width:1px;height:100%;background:linear-gradient(var(--y),transparent);animation:cue 1.6s ease-in-out infinite;transform-origin:top}
+#intro.ended .cue-down{opacity:1;pointer-events:auto}
+@media (max-width:768px){.lab-line{font-size:clamp(50px,15vw,84px)}}
+
+/* ───────────────────────── Marquee ───────────────────────── */
+.marquee{position:relative;z-index:2;background:linear-gradient(90deg,var(--y),var(--v));color:var(--k);overflow:hidden;white-space:nowrap;padding:18px 0;transform:rotate(-2deg) scale(1.04);margin:34px 0 0}
+.marquee .track{display:inline-block;font-family:var(--display);font-size:clamp(36px,5vw,64px);line-height:1;will-change:transform}
+.marquee .track span{padding:0 .5em}
+
+/* ───────────────────────── Generic sections ───────────────────────── */
+section.block{position:relative;padding:clamp(96px,14vh,180px) var(--pad)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:56px}
+.sec-head h2{font-family:var(--display);font-weight:400;font-size:clamp(56px,9vw,150px);line-height:.86;text-transform:uppercase}
+.sec-head p{max-width:42ch;color:var(--dim);font-size:14px;line-height:1.7}
+
+/* Reveal (IntersectionObserver) */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1;transform:none}
+.split .w{display:inline-block;overflow:hidden;vertical-align:top}
+.split .w>i{display:inline-block;font-style:normal;transform:translateY(105%);transition:transform .9s cubic-bezier(.16,1,.3,1)}
+.split.in .w>i{transform:none}
+
+/* ───────────────────────── 60-second rule (pinned countdown) ───────────────────────── */
+#rule{position:relative;overflow:hidden}
+#rule .pin{position:relative;min-height:auto;padding-block:clamp(96px,14vh,170px)!important;display:flex;flex-direction:column;justify-content:center;padding:0 var(--pad);overflow:hidden}
+#rule .count{font-family:var(--display);font-size:clamp(180px,42vw,620px);line-height:.8;color:var(--y);letter-spacing:-.01em;font-variant-numeric:tabular-nums;will-change:transform}
+#rule .count small{font-size:.22em;color:var(--w);margin-left:.1em}
+#rule .row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+#rule .label{max-width:46ch;color:var(--dim);font-size:14px;line-height:1.7}
+#rule .label strong{display:block;font-family:var(--display);font-weight:400;font-size:clamp(34px,4vw,58px);line-height:.95;color:var(--w);margin-bottom:12px;text-transform:uppercase}
+#rule .ring{position:absolute;right:-12vw;top:50%;width:70vw;max-width:900px;aspect-ratio:1;transform:translateY(-50%);opacity:.18;pointer-events:none}
+#rule .done-stamp{font-family:var(--display);font-size:clamp(28px,3vw,44px);color:var(--k);background:var(--y);display:inline-block;padding:6px 14px;margin-top:18px;transform:scale(0) rotate(-8deg);will-change:transform}
+
+/* ───────────────────────── Offer ladder (grid) ───────────────────────── */
+#ladder{position:relative}
+#ladder .pin{position:relative;padding-block:clamp(80px,12vh,150px);display:flex;flex-direction:column;justify-content:center}
+#ladder .head{padding:0 var(--pad);margin-bottom:4vh;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+#ladder .head h2{font-family:var(--display);font-weight:400;font-size:clamp(44px,6vw,100px);line-height:.86;text-transform:uppercase}
+#ladder .head .steps{font-size:12px;letter-spacing:.2em;color:var(--dim)}
+#ladder .strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:clamp(14px,1.6vw,22px);padding:0 var(--pad)}
+#ladder .card{flex:none;min-height:0}
+.card{flex:0 0 min(420px,82vw);min-height:min(58vh,520px);border:1px solid rgba(244,241,230,.16);background:linear-gradient(180deg,rgba(244,241,230,.04),rgba(244,241,230,0));padding:28px;display:flex;flex-direction:column;position:relative;transition:border-color .3s}
+.card:hover{border-color:var(--y)}
+.card.best{border-color:var(--y);background:linear-gradient(180deg,rgba(58,215,244,.12),rgba(58,215,244,.02))}
+.card .n{font-family:var(--display);font-size:22px;color:var(--y)}
+.card .tag{position:absolute;top:28px;right:28px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;background:var(--y);color:var(--k);padding:6px 9px}
+.card h3{font-family:var(--display);font-weight:400;font-size:clamp(38px,3.4vw,52px);line-height:.92;margin:14px 0 6px;text-transform:uppercase}
+.card .price{font-family:var(--display);font-size:clamp(44px,4vw,64px);color:var(--y);line-height:1}
+.card .time{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin:6px 0 16px}
+.card p{font-size:13px;line-height:1.65;color:var(--dim)}
+.card ul{list-style:none;margin:18px 0;display:grid;gap:8px;font-size:12.5px}
+.card li{display:flex;gap:10px}
+.card li::before{content:"→";color:var(--y)}
+.card .g{margin-top:auto;font-size:11.5px;line-height:1.5;border-top:1px dashed rgba(244,241,230,.2);padding-top:14px;color:var(--w)}
+.card .g::before{content:"GUARANTEE — ";color:var(--y);letter-spacing:.12em}
+.card .btn{margin-top:18px;justify-content:center}
+
+/* ───────────────────────── Work ───────────────────────── */
+.work{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(14px,1.6vw,22px)}
+.wk{position:relative;overflow:hidden;border:1px solid rgba(244,241,230,.12);background:#111;grid-column:span 4;aspect-ratio:4/3;display:block}
+.wk:nth-child(1){grid-column:span 8;grid-row:span 2;aspect-ratio:auto}
+.wk .img{position:absolute;inset:0;background-size:cover;background-position:top center;transform:scale(1.08);transition:transform 1.2s cubic-bezier(.16,1,.3,1),filter .6s;filter:grayscale(1) contrast(1.05) brightness(.7)}
+.wk:hover .img{transform:scale(1.02);filter:none}
+.wk .meta{position:absolute;left:0;right:0;bottom:0;padding:18px;background:linear-gradient(transparent,rgba(8,8,7,.95));display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.wk h4{font-family:var(--display);font-weight:400;font-size:clamp(26px,2.6vw,40px);line-height:.95;text-transform:uppercase}
+.wk .t{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--y);margin-top:4px}
+.wk .go{font-size:20px;color:var(--y);transform:translate(-6px,6px);opacity:0;transition:.4s}
+.wk:hover .go{transform:none;opacity:1}
+
+/* ───────────────────────── Final ───────────────────────── */
+#final{position:relative;height:220vh}
+#final .pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 var(--pad);overflow:hidden}
+#final .bg{position:absolute;inset:0;background:url(../scroll/assets/img/dynasty.webp) center/cover;opacity:0;transform:scale(1.15);will-change:opacity,transform}
+#final .bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+#final .bg::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 50%,rgba(8,8,7,.35),rgba(8,8,7,.92))}
+#final h2{position:relative;font-family:var(--display);font-weight:400;font-size:clamp(76px,16vw,260px);line-height:.82;text-transform:uppercase}
+#final h2 .fill{display:block;color:transparent;-webkit-text-stroke:1.5px var(--y);position:relative}
+#final h2 .fill::after{content:attr(data-t);position:absolute;inset:0;color:var(--y);-webkit-text-stroke:0;clip-path:inset(0 var(--wipe,100%) 0 0)}
+#final p{position:relative;margin-top:26px;color:var(--dim);font-size:14px;line-height:1.7;max-width:56ch}
+#final .ctas{position:relative}
+#final .terms{position:relative;margin-top:16px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(244,241,230,.45)}
+footer{padding:40px var(--pad) calc(40px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(244,241,230,.45);border-top:1px solid rgba(244,241,230,.1)}
+footer a:hover{color:var(--y)}
+
+/* ───────────────────────── Mobile ───────────────────────── */
+@media (max-width:768px){
+  nav{padding:16px 20px;padding-top:max(16px,env(safe-area-inset-top))}
+  .logo{font-size:22px;gap:8px}
+  .logo img{width:32px;height:32px}
+  .logo .rw{display:none}
+  nav .btn{padding:10px 12px;font-size:10px}
+  #ladder .head{margin-bottom:2vh}
+  .card{padding:20px}
+  .card ul{margin:12px 0;font-size:12px}
+  .card .tag{top:20px;right:20px}
+  .work{grid-template-columns:1fr}
+  .wk,.wk:nth-child(1){grid-column:auto;grid-row:auto;aspect-ratio:4/3}
+  .wk .img{filter:none}
+  .wk .go{opacity:1;transform:none}
+  .card{min-height:auto}
+  #rule .ring{right:-40vw;width:120vw}
+}
+
+/* ───────────────────────── Reduced motion ───────────────────────── */
+@media (prefers-reduced-motion:reduce){
+  .grain,.rec,.cue i{animation:none}
+  .rv,.split .w>i{transition:none;opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- Loader: stays up until the first pass of film frames is decoded -->
+<div id="loader" aria-hidden="true">
+  <img data-src="../scroll/assets/logo/mark.png" alt="" />
+  <div class="mark">DYNASTY<span class="y">//</span>LABZ</div>
+  <div class="bar"><i id="loadBar"></i></div>
+  <div class="pct" id="loadPct">LOADING FILM 0%</div>
+</div>
+
+<div id="progress"></div>
+
+<nav>
+  <a class="logo" id="home" href="#top" aria-label="Dynasty Labz — replay the intro"><img data-src="../scroll/assets/logo/mark.png" alt="" /><span>DYNASTY<b>//</b>LABZ</span><span class="rw">↺ Replay</span></a>
+  <a class="btn" href="https://planet-v.vercel.app/start?offer=audit" target="_blank" rel="noopener noreferrer">Free leak audit <span class="arr">→</span></a>
+</nav>
+
+<main id="top">
+
+<!-- ══════════════════ INTRO — the lab film plays on arrival, ends on the monitor logo, then eases into the site ══════════════════ -->
+<section id="intro" aria-label="Dynasty Labz intro film">
+  <video id="introVid" muted playsinline preload="auto" aria-hidden="true"></video>
+  <div class="veil"></div>
+  <div class="scanline"></div>
+  <div class="grain"></div>
+  <h2 id="labLine" class="lab-line" aria-hidden="true">The lab<br/><span class="y">never closes.</span></h2>
+  <button id="skip" class="skip" type="button" aria-label="Skip intro">Skip ›</button>
+  <a id="cue" class="cue-down" href="#rule" aria-label="Scroll to the site"><i></i></a>
+</section>
+
+<!-- ══════════════════ BUILD THE DYNASTY — right after the film — scroll wipes yellow into the outline type ══════════════════ -->
+<section id="final" aria-label="Get started">
+  <div class="pin">
+    <div class="bg" id="finalBg"><video id="labVid" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+    <span class="kicker" style="position:relative">Free · 2 minutes · no call required</span>
+    <h2><span class="fill" data-t="Build the">Build the</span><span class="fill" data-t="dynasty.">dynasty.</span></h2>
+    <p>Answer a few questions and we map exactly where jobs are slipping — missed calls, slow replies, dropped follow-ups — and what it's costing you every month.</p>
+    <div class="ctas">
+      <a class="btn solid" href="https://planet-v.vercel.app/start?offer=audit" target="_blank" rel="noopener noreferrer">Start the free leak audit <span class="arr">→</span></a>
+      <a class="btn" href="https://calendly.com/vcrypto1991/30min" target="_blank" rel="noopener noreferrer">Book a 30-min call</a>
+    </div>
+    <div class="terms">Back in your inbox within 24 hours</div>
+  </div>
+</section>
+
+<!-- ══════════════════ Marquee band (speed reacts to scroll velocity) ══════════════════ -->
+<div class="marquee" aria-hidden="true"><div class="track" id="mq"></div></div>
+
+<!-- ══════════════════ 60-SECOND RULE — counts down once when it comes into view ══════════════════ -->
+<section id="rule" aria-label="The 60-second rule">
+  <div class="pin">
+    <svg class="ring" viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="46" fill="none" stroke="#3ad7f4" stroke-width=".4" opacity=".4"/>
+      <circle id="ringArc" cx="50" cy="50" r="46" fill="none" stroke="#3ad7f4" stroke-width="1.6" stroke-dasharray="289.03" stroke-dashoffset="0" transform="rotate(-90 50 50)"/>
+    </svg>
+    <span class="kicker">The 60-second rule</span>
+    <div class="count" id="count">60<small>sec</small></div>
+    <div class="row">
+      <div class="label"><strong>Replied before they<br/>call your competitor.</strong>Never Miss a Lead replies to every new lead in under 60 seconds — or we keep working free until it does. That's in writing.</div>
+      <div><span class="done-stamp" id="stamp">Lead saved</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ OFFER LADDER — plain grid, normal scroll ══════════════════ -->
+<section id="ladder" aria-label="Systems and pricing">
+  <div class="pin">
+    <div class="head">
+      <h2>Pick your<br/><span class="y">rung.</span></h2>
+      <div class="steps">Fixed prices, in writing</div>
+    </div>
+    <div class="strip" id="strip"><!-- cards injected from OFFERS below --></div>
+  </div>
+</section>
+
+<!-- ══════════════════ WORK ══════════════════ -->
+<section class="block" id="work" aria-label="Work">
+  <div class="sec-head">
+    <h2 class="split">Built &amp; <span class="y">shipped.</span></h2>
+    <p class="rv">Contractor lead pipelines, booking systems, and our own software products. Real builds, live right now — tap any of them.</p>
+  </div>
+  <div class="work" id="workGrid"><!-- injected --></div>
+</section>
+
+<!-- ══════════════════ THE MARK — the Dynasty Labz logo reveal, scrubbed by scroll ══════════════════ -->
+<section id="mark" aria-label="Dynasty Labz">
+  <div class="pin">
+    <canvas id="markCv" aria-hidden="true"></canvas>
+    <span class="kicker">05 — The mark</span>
+    <div class="tag" id="markTag">Websites <b>·</b> Lead capture <b>·</b> AI follow-up <b>—</b> built in Minneapolis</div>
+  </div>
+</section>
+
+
+
+</main>
+
+<footer>
+  <span>© Dynasty Labz · Minneapolis, MN</span>
+  <span><a href="https://planet-v.vercel.app" target="_blank" rel="noopener noreferrer">planet-v.vercel.app</a> · <a href="https://planet-v.vercel.app/work" target="_blank" rel="noopener noreferrer">Work</a> · <a href="https://planet-v.vercel.app/drop-24" target="_blank" rel="noopener noreferrer">Drop 24</a></span>
+  <span>Film generated with Higgsfield</span>
+</footer>
+
+<script>
+/* ═════════════════════════════════════════════════════════════════════
+   CONTENT — mirrors Planet-V src/lib/content.ts (OFFERS / WORK / LABZ).
+   Change prices there first, then here, so the two sites never disagree.
+   ═════════════════════════════════════════════════════════════════════ */
+const OFFERS = [
+  {n:"01",name:"Get Online Fast",price:"$350",time:"Live in 24 hours",blurb:"A one-page contractor website with a lead form wired straight to your phone.",items:["1-page, mobile-perfect website","Your branding, colors & photos","Click-to-call + lead form","7 days of free tweaks"],g:"Love it or you don't pay.",href:"https://planet-v.vercel.app/drop-24",cta:"See Drop 24"},
+  {n:"02",name:"Never Miss a Lead",price:"$1,497",time:"Ready in about 1 week",blurb:"Your site plus automatic instant replies and follow-up, so no lead goes cold.",items:["Everything in Get Online Fast","Instant auto-reply to every lead","3-step automated follow-up","Online booking + Sheet CRM"],g:"Replies to every lead in under 60 seconds — or we keep working free until it does.",href:"https://planet-v.vercel.app/efficiency-engine",cta:"See what's included"},
+  {n:"03",name:"The “Never Miss a Job” System",price:"from $3,500",time:"Built in 2–3 weeks",blurb:"The complete done-for-you pipeline — captured, followed up, booked, and turned into 5-star reviews.",items:["Multi-page website","All-channel lead capture","Automated follow-up + booking","Auto review requests","CRM + reporting dashboard"],g:"Fixed scope and price in writing before we start.",href:"https://planet-v.vercel.app/start?offer=growth-system",cta:"Book a call",best:true},
+  {n:"04",name:"Digital Employee",price:"from $8,000",time:"Scoped over 4–8 weeks",blurb:"A custom AI teammate that answers, qualifies, and books in real conversation — plus custom software.",items:["Everything in the System","Conversational AI (calls, texts, chat)","Trained on how you work","Optional custom app or portal"],g:"Fixed scope and price in writing before we start.",href:"https://planet-v.vercel.app/start?offer=digital-employee",cta:"Book a call"}
+];
+const WORK = [
+  {name:"All Good Egress",tag:"Contractor · lead pipeline",img:"../scroll/assets/img/all-good-egress.webp",url:"https://www.allgoodegress.com/"},
+  {name:"Nok Nok",tag:"AI sales training · SaaS",img:"../scroll/assets/img/noknok.webp",url:"https://noknok-blue.vercel.app/"},
+  {name:"Masona Salon",tag:"Real-time booking",img:"../scroll/assets/img/masona-salon-site.webp",url:"https://masona-salon.vercel.app/"},
+  {name:"Cosmic OS",tag:"Consumer app",img:"../scroll/assets/img/cosmic-os.webp",url:"https://cosmic-os-alpha.vercel.app/"},
+  {name:"Cake Jar Co.",tag:"Storefront",img:"../scroll/assets/img/cake-jar-site.webp",url:"https://cakes-five-eta.vercel.app/"}
+];
+
+document.querySelectorAll('img[data-src]').forEach(i => { i.src = i.dataset.src; });
+/* ── Build injected markup ── */
+const strip = document.getElementById('strip');
+strip.innerHTML = OFFERS.map(o => `
+  <article class="card${o.best?' best':''}">
+    ${o.best?'<span class="tag">Most picked</span>':''}
+    <span class="n">${o.n}</span>
+    <h3>${o.name}</h3>
+    <div class="price">${o.price}</div>
+    <div class="time">${o.time}</div>
+    <p>${o.blurb}</p>
+    <ul>${o.items.map(i=>`<li>${i}</li>`).join('')}</ul>
+    <div class="g">${o.g}</div>
+    <a class="btn${o.best?' solid':''}" href="${o.href}" target="_blank" rel="noopener noreferrer">${o.cta} <span class="arr">→</span></a>
+  </article>`).join('');
+document.getElementById('workGrid').innerHTML = WORK.map((w,i) => `
+  <a class="wk rv" style="transition-delay:${i*0.08}s" href="${w.url}" target="_blank" rel="noopener noreferrer">
+    <div class="img" style="background-image:url('${w.img}')"></div>
+    <div class="meta"><div><h4>${w.name}</h4><div class="t">${w.tag}</div></div><span class="go">↗</span></div>
+  </a>`).join('');
+const mqText = 'Never miss a lead ✦ Replies in 60 seconds ✦ Booked while you work ✦ Built in Minneapolis ✦ ';
+document.getElementById('mq').innerHTML = `<span>${mqText.repeat(4)}</span>`;
+
+/* Word-split headings for masked reveals */
+document.querySelectorAll('.split').forEach(el => {
+  el.innerHTML = el.innerHTML.split(/(<[^>]+>|\s+)/).map(t =>
+    (!t.trim() || t.startsWith('<')) ? t : `<span class="w"><i>${t}</i></span>`).join('');
+});
+
+/* ═════════════════════════════════════════════════════════════════════
+   FILM — image-sequence scrubbing on <canvas>.
+   Why frames instead of <video>.currentTime: iOS Safari seeks video
+   only to keyframes and stutters; decoded WebP frames scrub 1:1 with
+   the finger on every device.
+   ═════════════════════════════════════════════════════════════════════ */
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const easeOut = t => 1 - Math.pow(1 - t, 3);
+const PER_STRIP = 8;
+const isMobile = Math.min(screen.width, screen.height) <= 768 && matchMedia('(max-width: 768px)').matches;
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Frames ship as vertical strips of PER_STRIP frames per WebP (s001.webp, s002.webp…):
+   ~12x fewer requests than one file per frame. seq.get(i) returns the nearest decoded
+   frame as {img, sy, fw, fh} so a still-loading film always shows something close. */
+function makeSeq(dir, count, per, stripOrder) {
+  const nStrips = Math.ceil(count / per), strips = new Array(nStrips);
+  let started = false;
+  const seq = {
+    count, readyStrips: 0, onStrip: null,
+    get(i) {
+      let k = Math.floor(i / per);
+      if (!strips[k]) for (let d = 1; d < nStrips; d++) { if (strips[k - d]) { k -= d; i = k * per + per - 1; break; } if (strips[k + d]) { k += d; i = k * per; break; } }
+      const img = strips[k]; if (!img) return null;
+      const fh = img.naturalHeight / per, row = Math.min(i - k * per, per - 1);
+      return { img, sy: row * fh, fw: img.naturalWidth, fh, id: k * per + row };
+    },
+    load(parallel = 3) {
+      if (started) return; started = true;
+      const seen = new Set(), order = [];
+      for (const st of stripOrder) for (let k = 0; k < nStrips; k += st) if (!seen.has(k)) { seen.add(k); order.push(k); }
+      let ptr = 0;
+      const next = () => { if (ptr >= order.length) return; const k = order[ptr++], im = new Image(); im.decoding = 'async';
+        im.onload = () => { strips[k] = im; seq.readyStrips++; seq.onStrip && seq.onStrip(); next(); };
+        im.onerror = () => { seq.readyStrips++; seq.onStrip && seq.onStrip(); next(); };
+        im.src = `${dir}s${String(k + 1).padStart(3, '0')}.webp`; };
+      for (let j = 0; j < parallel; j++) next();
+    }
+  };
+  return seq;
+}
+
+/* ═════════════════════════════════════════════════════════════════════
+   INTRO — the lab film auto-plays on arrival (muted + playsinline, so
+   iOS allows it). It ends on the monitor logo, holds, then eases the
+   page down into the site. Skip, scroll-wheel/touch, or reduced-motion
+   end it early. The nav logo replays it.
+   ═════════════════════════════════════════════════════════════════════ */
+const loaderEl = document.getElementById('loader'), loadBar = document.getElementById('loadBar'), loadPct = document.getElementById('loadPct');
+const intro = document.getElementById('intro'), vid = document.getElementById('introVid');
+const labLine = document.getElementById('labLine'), skipBtn = document.getElementById('skip');
+const LAB_LINE = [5.2, 8.0];         // seconds of film where "The lab never closes." shows
+const PLAY_RATE = 1.1;
+vid.poster = 'assets/garage-first.jpg';
+{ const w = isMobile ? '960' : '1280';   // MP4 (H.264) first for Safari/Chrome; WebM (VP9) fallback for browsers without H.264
+  for (const [ext, type] of [['mp4', 'video/mp4'], ['webm', 'video/webm']]) { const so = document.createElement('source'); so.src = `assets/garage-${w}.${ext}`; so.type = type; vid.appendChild(so); }
+  vid.load(); }
+let introState = 'idle';             // idle → playing → ended
+let autoGlide = 0;
+function hideLoader() { loaderEl.classList.add('done'); }
+function lock(on) { document.documentElement.classList.toggle('locked', on); }
+/* where the film hands off: the "Build the dynasty" section, partway into its yellow wipe */
+function finalTarget() { const f = document.getElementById('final'); return f.offsetTop + (f.offsetHeight - innerHeight) * 0.55; }
+/* Hand-off: the film dissolves out (with a slow push) while the page glides down onto "Build the dynasty". */
+function endIntro(fromSkip) {
+  if (introState === 'ended') return;
+  introState = 'ended';
+  labLine.classList.remove('on');
+  intro.classList.add('ended', 'out');
+  lock(false);
+  if (reduceMotion) { vid.pause(); scrollTo(0, finalTarget()); return; }
+  autoGlide = setTimeout(() => glideTo(finalTarget(), 2600, () => { vid.pause(); intro.classList.remove('out', 'pan'); }), fromSkip ? 0 : 150);
+}
+function playIntro() {
+  clearTimeout(autoGlide);
+  intro.classList.remove('ended', 'out', 'pan');
+  if (reduceMotion) { hideLoader(); vid.poster = 'assets/garage-end.jpg'; introState = 'playing'; endIntro(true); return; }
+  introState = 'playing'; lock(true);
+  try { vid.currentTime = 0; } catch (e) {}
+  vid.playbackRate = PLAY_RATE;
+  const p = vid.play();
+  if (p && p.catch) p.catch(() => { hideLoader(); vid.poster = 'assets/garage-end.jpg'; introState = 'ended'; lock(false); }); // autoplay blocked (e.g. Low Power Mode): show the logo frame, let them scroll
+}
+/* Phones can't fit the full end logo, so they hand off a few seconds early — while the logo is still small on his monitor. */
+const HANDOFF_BEFORE_END = 0.3;   // the end frame (logo small on the screen) fits phones too, so everyone sees it
+vid.addEventListener('canplay', hideLoader, { once: true });
+vid.addEventListener('progress', () => {
+  if (!vid.duration || !vid.buffered.length) return;
+  const pct = Math.min(100, Math.round(vid.buffered.end(vid.buffered.length - 1) / Math.min(6, vid.duration) * 100));
+  loadBar.style.width = pct + '%'; loadPct.textContent = `LOADING FILM ${pct}%`;
+});
+vid.addEventListener('timeupdate', () => {
+  const t = vid.currentTime;
+  labLine.classList.toggle('on', introState === 'playing' && t >= LAB_LINE[0] && t <= LAB_LINE[1]);
+  if (introState === 'playing' && vid.duration && t > vid.duration - HANDOFF_BEFORE_END) endIntro(false);
+});
+vid.addEventListener('ended', () => endIntro(false));
+skipBtn.addEventListener('click', () => endIntro(true));
+['wheel', 'touchmove', 'keydown'].forEach(ev => addEventListener(ev, e => {
+  if (introState === 'playing' && (ev !== 'keydown' || ['ArrowDown', 'PageDown', ' ', 'End'].includes(e.key))) endIntro(true);
+}, { passive: true }));
+setTimeout(hideLoader, 7000); // never trap a slow connection behind the loader
+playIntro();
+
+/* ═════════════════════════════════════════════════════════════════════
+   SCROLL ENGINE — one rAF loop; scrollY read once per frame.
+   ═════════════════════════════════════════════════════════════════════ */
+const $ = s => document.querySelector(s);
+const rule = $('#rule'), finalSec = $('#final');
+const progress = $('#progress');
+const countEl = $('#count'), ringArc = $('#ringArc'), stamp = $('#stamp');
+const finalBg = $('#finalBg'), fills = [...document.querySelectorAll('#final .fill')];
+const mq = $('#mq');
+
+let vh = innerHeight, docH = 0;
+let narrow = false;
+function measure() { narrow = innerWidth <= 768; vh = innerHeight; docH = document.documentElement.scrollHeight - vh; }
+addEventListener('resize', measure); measure();
+
+/* progress (0..1) of a tall section whose sticky child pins for (height - 100vh) */
+function sectionProgress(el, y) {
+  const top = el.offsetTop, span = el.offsetHeight - vh;
+  return clamp((y - top) / span);
+}
+
+let lastY = -1, vel = 0, mqX = 0, lastT = performance.now();
+function tick(now) {
+  const dt = Math.min(64, now - lastT); lastT = now;
+  const y = window.scrollY;                       // ← the only scroll read this frame
+  vel += ((y - (lastY < 0 ? y : lastY)) - vel) * 0.2; lastY = y;
+
+  progress.style.transform = `scaleX(${clamp(y / docH)})`;
+
+  /* ── Marquee: drifts, and scroll velocity kicks it ── */
+  mqX -= (0.6 + Math.min(18, Math.abs(vel) * 0.25)) * (dt / 16);
+  const half = mq.scrollWidth / 2; if (half && -mqX > half) mqX += half;
+  mq.style.transform = `translateX(${mqX}px)`;
+
+  /* ── Final: background dawn swells in, yellow wipes through outline type ── */
+  const pp = sectionProgress(finalSec, y);
+  finalBg.style.opacity = 0.55 + clamp(pp * 1.6) * 0.35;
+  finalBg.style.transform = `scale(${1.15 - 0.15 * easeOut(pp)})`;
+  fills.forEach((f, k) => f.style.setProperty('--wipe', `${100 - clamp((pp - k * 0.18) / 0.45) * 100}%`));
+
+  requestAnimationFrame(tick);
+}
+function easeInOutQuad(t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+requestAnimationFrame(tick);
+
+/* ═════════════════════════════════════════════════════════════════════
+   THE MARK — logo reveal frames, lazy-loaded as the section approaches.
+   ═════════════════════════════════════════════════════════════════════ */
+const MARK_COUNT = 100;
+const markSec = $('#mark'), markCv = $('#markCv'), markTag = $('#markTag');
+const mctx = markCv.getContext('2d', { alpha: false });
+const mark$ = makeSeq('../scroll/assets/logo/', MARK_COUNT, PER_STRIP, [3, 1]);
+let markDrawn = -1, markSmooth = 0;
+mark$.onStrip = () => { markDrawn = -1; };
+function loadMark() { mark$.load(2); }
+function drawMark(idx) {
+  const fr = mark$.get(idx); if (!fr || fr.id === markDrawn) return;
+  const im = { naturalWidth: fr.fw, naturalHeight: fr.fh };
+  const dpr = Math.min(devicePixelRatio || 1, 2), w = Math.round(innerWidth * dpr), h = Math.round(innerHeight * dpr);
+  if (markCv.width !== w || markCv.height !== h) { markCv.width = w; markCv.height = h; }
+  // always show the whole lockup: fit by width (zoomed past empty edges on portrait), never crop the wordmark
+  const sc = Math.min((w / im.naturalWidth) * (w < h ? 1.22 : 1), Math.max(w / im.naturalWidth, h / im.naturalHeight));
+  const dw = im.naturalWidth * sc, dh = im.naturalHeight * sc, dx = (w - dw) / 2, dy = (h - dh) / 2;
+  mctx.fillStyle = '#080807'; mctx.fillRect(0, 0, w, h);
+  mctx.drawImage(fr.img, 0, fr.sy, fr.fw, fr.fh, dx, dy, dw, dh);
+  // feather the frame's edges into the page so the clip never reads as a box
+  const f = dh * 0.22, fx = dw * 0.12;
+  const g1 = mctx.createLinearGradient(0, dy, 0, dy + f); g1.addColorStop(0, '#080807'); g1.addColorStop(1, 'rgba(8,8,7,0)');
+  const g2 = mctx.createLinearGradient(0, dy + dh, 0, dy + dh - f); g2.addColorStop(0, '#080807'); g2.addColorStop(1, 'rgba(8,8,7,0)');
+  mctx.fillStyle = g1; mctx.fillRect(dx, dy, dw, f); mctx.fillStyle = g2; mctx.fillRect(dx, dy + dh - f, dw, f);
+  if (dx > -1) { const g3 = mctx.createLinearGradient(dx, 0, dx + fx, 0); g3.addColorStop(0, '#080807'); g3.addColorStop(1, 'rgba(8,8,7,0)');
+    const g4 = mctx.createLinearGradient(dx + dw, 0, dx + dw - fx, 0); g4.addColorStop(0, '#080807'); g4.addColorStop(1, 'rgba(8,8,7,0)');
+    mctx.fillStyle = g3; mctx.fillRect(dx, dy, fx, dh); mctx.fillStyle = g4; mctx.fillRect(dx + dw - fx, dy, fx, dh); }
+  markDrawn = fr.id;
+}
+addEventListener('resize', () => { markDrawn = -1; });
+(function markLoop() {
+  const y = scrollY;
+  if (y > markSec.offsetTop - innerHeight * 3) loadMark();
+  if (y > markSec.offsetTop - innerHeight && y < markSec.offsetTop + markSec.offsetHeight) {
+    const mp = sectionProgress(markSec, y);
+    const tgt = clamp(mp / 0.85) * (MARK_COUNT - 1);
+    markSmooth += (tgt - markSmooth) * (reduceMotion ? 1 : 0.2);
+    drawMark(Math.round(markSmooth));
+    const tp = clamp((mp - 0.78) / 0.14);
+    markTag.style.opacity = tp; markTag.style.transform = `translateY(${(1 - easeOut(tp)) * 20}px)`;
+  }
+  requestAnimationFrame(markLoop);
+})();
+
+/* ═════════════════════════════════════════════════════════════════════
+   HOME BUTTON = REPLAY — glides back to the top and plays the intro
+   film again. glideTo() is also the intro's ease into the site.
+   Any wheel/touch/key input cancels a glide.
+   ═════════════════════════════════════════════════════════════════════ */
+let glideRAF = 0;
+function stopGlide() { cancelAnimationFrame(glideRAF); glideRAF = 0; }
+function glideTo(target, dur, done) {
+  stopGlide();
+  const from = scrollY, t0 = performance.now();
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  if (reduceMotion || Math.abs(target - from) < 4) { scrollTo(0, target); done && done(); return; }
+  const step = now => { const t = clamp((now - t0) / dur); scrollTo(0, from + (target - from) * ease(t));
+    if (t < 1) glideRAF = requestAnimationFrame(step); else { glideRAF = 0; done && done(); } };
+  glideRAF = requestAnimationFrame(step);
+}
+$('#home').addEventListener('click', e => {
+  e.preventDefault();
+  clearTimeout(autoGlide);
+  glideTo(0, Math.min(1600, 500 + scrollY / 8), playIntro);
+});
+['wheel', 'touchstart', 'keydown'].forEach(ev => addEventListener(ev, () => { if (glideRAF) stopGlide(); clearTimeout(autoGlide); }, { passive: true }));
+
+/* ── Build the dynasty: the lab loop (hooded builder at his desk) plays only while the section is near the screen ── */
+{ const lv = document.getElementById('labVid'), w = isMobile ? '960' : '1280';
+  lv.poster = '../scroll/assets/img/dynasty.webp';
+  for (const [ext, type] of [['mp4', 'video/mp4'], ['webm', 'video/webm']]) { const so = document.createElement('source'); so.src = `../scroll/assets/intro/lab-${w}.${ext}`; so.type = type; lv.appendChild(so); }
+  if (!reduceMotion) new IntersectionObserver(es => { es[0].isIntersecting ? (lv.preload = 'auto', lv.play().catch(() => {})) : lv.pause(); }, { rootMargin: '200px 0px' }).observe(document.getElementById('final'));
+}
+
+/* ── 60-second rule: plays a 60 → 00 countdown once when the section comes into view (not scroll-driven) ── */
+function runCountdown() {
+  const dur = reduceMotion ? 0 : 2400, t0 = performance.now();
+  const step = now => { const t = dur ? clamp((now - t0) / dur) : 1, e = 1 - Math.pow(1 - t, 2);
+    countEl.firstChild.nodeValue = String(Math.max(0, Math.ceil(60 * (1 - e)))).padStart(2, '0');
+    ringArc.style.strokeDashoffset = 289.03 * (1 - e);
+    if (t < 1) requestAnimationFrame(step);
+    else { stamp.style.transition = 'transform .5s cubic-bezier(.34,1.56,.64,1)'; stamp.style.transform = 'scale(1) rotate(0deg)'; } };
+  requestAnimationFrame(step);
+}
+const ruleIO = new IntersectionObserver(es => { if (es[0].isIntersecting) { runCountdown(); ruleIO.disconnect(); } }, { threshold: .45 });
+ruleIO.observe(rule);
+
+/* ── IntersectionObserver reveals for regular content ── */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15, rootMargin: '0px 0px -8% 0px' });
+document.querySelectorAll('.rv,.split').forEach(el => io.observe(el));
+addEventListener('load', measure);
+</script>
+</body>
+</html>

@@ -43,6 +43,7 @@ Planet-V/
 │   ├── drop24-previews/*.webp     # Portfolio site preview screenshots (WebP)
 │   ├── work/*.webp                # Newer portfolio previews (All Good Egress, Nok Nok, Cosmic OS)
 │   ├── og-drop-24.svg             # OG image for the Drop-24 page
+│   ├── scroll-2/                  # /scroll-2 — V2 of /scroll: garage-door → misty AI lab → screen intro film (own assets/), everything else shared from ../scroll/assets. Rewrite in next.config.ts
 │   ├── scroll/                    # /scroll — standalone page: Higgsfield-generated intro film (MP4/WebM in assets/intro) auto-plays on arrival, then the site; logo reveal scrubbed from WebP strips. Served via a rewrite in next.config.ts
 │   ├── robots.txt                 # AEO-friendly crawl rules
 │   └── sitemap.xml                # Static sitemap (4 public URLs)

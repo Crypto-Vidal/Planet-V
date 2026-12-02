@@ -41,3 +41,4 @@ npm run lint
 - Homepage/offer copy is centralized in `src/lib/content.ts`; service landing pages pass content inline.
 - Portfolio previews in `public/drop24-previews/` are WebP — convert new ones with `cwebp -q 80` before referencing.
 - `/scroll` is a standalone static page in `public/scroll/` (plain HTML/JS; a Higgsfield-generated intro film — foggy glass door → AI lab → hooded builder → logo — auto-plays on arrival from assets/intro/*.mp4|webm, then the site), served at the clean URL via a rewrite in `next.config.ts`. It mirrors OFFERS/WORK from `src/lib/content.ts` in its own script — update both when prices change.
+- `/scroll-2` is V2 of `/scroll`: same page, but the intro film is the garage-door → misty AI lab → screen film in `public/scroll-2/assets/`; every other asset is loaded from `../scroll/assets/`. Keep the two `index.html` files in sync apart from the intro.
