@@ -233,7 +233,6 @@ footer a:hover{color:var(--y)}
   <div class="veil"></div>
   <div class="scanline"></div>
   <div class="grain"></div>
-  <h2 id="labLine" class="lab-line" aria-hidden="true">The lab<br/><span class="y">never closes.</span></h2>
   <button id="skip" class="skip" type="button" aria-label="Skip intro">Skip ›</button>
   <a id="cue" class="cue-down" href="#rule" aria-label="Scroll to the site"><i></i></a>
 </section>
@@ -409,8 +408,7 @@ function makeSeq(dir, count, per, stripOrder) {
    ═════════════════════════════════════════════════════════════════════ */
 const loaderEl = document.getElementById('loader'), loadBar = document.getElementById('loadBar'), loadPct = document.getElementById('loadPct');
 const intro = document.getElementById('intro'), vid = document.getElementById('introVid');
-const labLine = document.getElementById('labLine'), skipBtn = document.getElementById('skip');
-const LAB_LINE = [5.2, 8.0];         // seconds of film where "The lab never closes." shows
+const skipBtn = document.getElementById('skip');
 const PLAY_RATE = 1.1;
 vid.poster = 'assets/garage-first.jpg';
 { const w = isMobile ? '960' : '1280';   // MP4 (H.264) first for Safari/Chrome; WebM (VP9) fallback for browsers without H.264
@@ -426,7 +424,6 @@ function finalTarget() { const f = document.getElementById('final'); return f.of
 function endIntro(fromSkip) {
   if (introState === 'ended') return;
   introState = 'ended';
-  labLine.classList.remove('on');
   intro.classList.add('ended', 'out');
   lock(false);
   if (reduceMotion) { vid.pause(); scrollTo(0, finalTarget()); return; }
@@ -452,7 +449,6 @@ vid.addEventListener('progress', () => {
 });
 vid.addEventListener('timeupdate', () => {
   const t = vid.currentTime;
-  labLine.classList.toggle('on', introState === 'playing' && t >= LAB_LINE[0] && t <= LAB_LINE[1]);
   if (introState === 'playing' && vid.duration && t > vid.duration - HANDOFF_BEFORE_END) endIntro(false);
 });
 vid.addEventListener('ended', () => endIntro(false));
